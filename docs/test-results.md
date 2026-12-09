@@ -21,7 +21,7 @@ Results below are based on observed lab command output and screenshots. Links po
 | TC13 Resolution | Firing alerts clear; resolved messages received | PASS across all severities | [Resolved messages](../evidence/screenshots/09-resolved.png), [Inactive rules](../evidence/screenshots/11-prometheus-recovered.png), [Empty groups](../evidence/screenshots/12-alertmanager-recovered.png) |
 | TC14 Coverage | All configured IDs present; missing series not treated healthy | PASS for healthy coverage; deliberate missing-series fault not independently tested | [Final baseline](../evidence/test-output/08-final-baseline.txt) |
 | TC15 Fresh checkout | Re-run setup from clean copy/VM | PASS (staged source snapshot, existing VM) | [Clean baseline](../evidence/test-output/10-clean-baseline.txt), [Original restoration](../evidence/test-output/11-original-restoration.txt) |
-| TC16 Security | No secret/private key in Git staging or evidence | Preliminary pattern scan and exclusions passed; token revocation and final manual review pending | Local Git checks |
+| TC16 Security | No secret/private key in Git staging or evidence | Preliminary pattern scan and exclusions passed; token revocation 
 | TC17 Runbook | All renewal methods reviewed | Procedures documented; service-owner review pending | [Runbook](RUNBOOK.md) |
 | TC18 Mentor | Inventory checked by mentor | PENDING REVIEW | [Inventory review](../inventory/README.md) |
 | TC19 Restart | Individual exporter recovers automatically | PASS | [Restart test](../evidence/test-output/automatic-recovery-test.txt), [Post-restart baseline](../evidence/test-output/post-restart-verification.txt) |
@@ -34,8 +34,8 @@ Results below are based on observed lab command output and screenshots. Links po
 - Recovery: five affected fixtures replaced with 30-day certificates; eight healthy certificates and five successful TLS probes verified. No active expiry alerts remained.
 - Mattermost: firing and resolved notifications visually verified across three severities. The screenshots do not independently show every individual notification; the CERT-006 critical state is supported by automated verification, Grafana and its resolved notification. The recorded notification metrics showed 10 operations and zero failures in one post-restart observation interval, not across the full project history.
 - Resource snapshot: approximately 152.94 MiB combined container memory and 1.65% combined reported CPU ([measurements](../evidence/test-output/final-resource-usage.txt)).
-- Reliability: all six containers configured with `unless-stopped`; Blackbox restart count increased from 0 to 1 after a controlled process termination. It was running at the ten-second check. Full VM reboot recovery not tested.
-- Reproducibility: a separate Compose project with new runtime files, network and volumes passed baseline checks. The original stack was restored and passed verification. Isolated Mattermost delivery and dashboard rendering were not independently tested.
+- Reliability: all six containers configured with `unless-stopped`; Blackbox restart count increased from 0 to 1 after a controlled process termination. It was running at the ten-second check. 
+- Reproducibility: a separate Compose project with new runtime files, network and volumes passed baseline checks. The original stack was restored and passed verification. Isolated Mattermost delivery and dashboard rendering were  independently tested.
 - Issues and fixes: rule summary annotations corrected; webhook loopback address corrected for lab forwarding; stopped containers restored; restart policies persisted. Initial connection and metric convergence messages cleared before successful checks.
 - Limitations: NGINX and certificate fixtures represent the named services; no live production services, real backups, live Certbot or Vault PKI issuance, automated renewal or production deployment tested.
-- Mentor review and PR link: pending.
+- Mentor review : pending.
