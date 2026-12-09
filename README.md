@@ -102,7 +102,7 @@ Stop only this lab with `docker compose down` from this directory. This retains 
 
 ## Scope and status
 
-Only representative lab endpoints, certificate file samples, monitoring, notifications, Grafana, renewal instructions and evidence are included. No actual service deployment of S3/Vault/Consul/Nomad, production integration, auto-renewal, backup implementation or CI/CD pipeline. Live Certbot and Vault issuance are documented, not claimed as tested. Lab execution on December 8–9, 2026 demonstrated healthy monitoring, all three alert thresholds, firing and resolved Mattermost notifications, critical-file escalation, certificate replacement and recovery, and isolated clean-source deployment. Mentor inventory review, production-specific runbook approval and PR submission remain pending.
+Only representative lab endpoints, certificate file samples, monitoring, notifications, Grafana, renewal instructions and evidence are included. No actual service deployment of S3/Vault/Consul/Nomad, production integration, auto-renewal, backup implementation or CI/CD pipeline. Live Certbot and Vault issuance are documented, not claimed as tested. Lab execution on December 8–9, 2026 demonstrated healthy monitoring, all three alert thresholds, firing and resolved Mattermost notifications, critical-file escalation, certificate replacement and recovery, and isolated clean-source deployment. The implementation pull request has been created. Mentor inventory review, production-specific runbook approval and final acceptance remain pending.
 
 ## Verified lab outcomes
 
@@ -119,6 +119,36 @@ Only representative lab endpoints, certificate file samples, monitoring, notific
 All six services have `restart: unless-stopped`. The process-failure test does not establish full VM reboot recovery. Mattermost delivery and Grafana rendering were demonstrated on the original stack, not separately on the isolated deployment. The 24-hour self-signed certificate was tested using lab fixtures; no live Certbot or Vault PKI issuance or real backup recovery was executed.
 
 See the [execution record](docs/test-results.md), [screenshots](evidence/screenshots/README.md) and [handover checklist](docs/acceptance.md).
+
+## Lab demonstration — selected evidence
+
+The following four screenshots show the critical certificate state, automated notifications and successful recovery during the lab demonstration.
+
+### 1. Grafana — critical certificate state
+
+The **Certificates by days left** panel displays all eight dependencies, including the critical Nomad TLS and short-lived self-signed backup client certificates.
+
+![Grafana critical certificate dashboard](evidence/screenshots/08-self-signed-critical-dashboard.png)
+
+### 2. Mattermost — firing expiry alerts
+
+Automated expiry notifications demonstrate the warning, high and critical severity levels.
+
+![Mattermost firing certificate expiry notifications](evidence/screenshots/06-mattermost-firing.png)
+
+### 3. Mattermost — resolved notifications
+
+Resolved notifications demonstrate the alert lifecycle after certificate replacement and recovery.
+
+![Mattermost resolved certificate expiry notifications](evidence/screenshots/09-resolved.png)
+
+### 4. Grafana — recovered certificate state
+
+After replacing the five affected lab certificates, all eight inventory entries returned to a healthy state.
+
+![Grafana recovered certificate dashboard](evidence/screenshots/10-grafana-recovered.png)
+
+For the full set of 15 screenshots, including Prometheus targets, exporter metrics, firing rules and recovered Alertmanager state, see the [screenshot evidence index](evidence/screenshots/README.md). Raw execution logs are available in [test outputs](evidence/test-output/).
 
 ## References
 
