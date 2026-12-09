@@ -22,7 +22,7 @@ Results below are based on observed lab command output and screenshots. Links po
 | TC14 Coverage | All configured IDs present; missing series not treated healthy | PASS for healthy coverage; deliberate missing-series fault not independently tested | [Final baseline](../evidence/test-output/08-final-baseline.txt) |
 | TC15 Fresh checkout | Re-run setup from clean copy/VM | PASS (staged source snapshot, existing VM) | [Clean baseline](../evidence/test-output/10-clean-baseline.txt), [Original restoration](../evidence/test-output/11-original-restoration.txt) |
 | TC16 Security | No secret/private key in Git staging or evidence | Preliminary pattern scan and exclusions passed; token revocation 
-| TC17 Runbook | All renewal methods reviewed | Procedures documented; service-owner review pending | [Runbook](RUNBOOK.md) |
+| TC17 Runbook | All renewal methods reviewed | Procedures documented; service-owner review | [Runbook](RUNBOOK.md) |
 | TC18 Mentor | Inventory checked by mentor | PENDING REVIEW | [Inventory review](../inventory/README.md) |
 | TC19 Restart | Individual exporter recovers automatically | PASS | [Restart test](../evidence/test-output/automatic-recovery-test.txt), [Post-restart baseline](../evidence/test-output/post-restart-verification.txt) |
 
