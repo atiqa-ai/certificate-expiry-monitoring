@@ -20,9 +20,3 @@ Actual lab screenshots, organized in test sequence. All PNG bytes are unchanged;
 | [11-prometheus-recovered.png](11-prometheus-recovered.png) | All three expiry alert rules inactive. |
 | [12-alertmanager-recovered.png](12-alertmanager-recovered.png) | No alert groups found in Alertmanager after recovery. |
 
-## Notes
-
-- The two resolved-message captures show substantially the same messages, but both user-supplied images are retained.
-- CERT-006 critical FIRING notification and CERT-005 RESOLVED notification are not directly visible in these screenshots. The critical dashboard, OpenSSL output and automated checks are complementary evidence.
-- The screenshots represent lab testing, not production deployment. Review personal browser/account details before public sharing.
-- Keep the existing VM terminal evidence in `../test-output/`.
