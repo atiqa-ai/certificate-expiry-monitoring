@@ -1,0 +1,20 @@
+route:
+  receiver: mattermost-lab
+  group_by:
+  - alertname
+  - certificate_id
+  - monitoring
+  group_wait: 5s
+  group_interval: 15s
+  repeat_interval: 4h
+receivers:
+- name: mattermost-lab
+  mattermost_configs:
+  - webhook_url_file: /run/secrets/mattermost-url
+    send_resolved: true
+    title: '[{{ .Status | toUpper }}] {{ .CommonLabels.alertname }}'
+    text: '{{ range .Alerts }}{{ .Annotations.summary }}
+
+      {{ .Annotations.description }}
+
+      {{ end }}'

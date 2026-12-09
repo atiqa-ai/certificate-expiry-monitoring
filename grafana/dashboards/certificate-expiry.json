@@ -1,0 +1,136 @@
+{
+  "id": null,
+  "uid": "cert-expiry",
+  "title": "Certificate Expiry Monitoring",
+  "schemaVersion": 39,
+  "version": 1,
+  "timezone": "browser",
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Certificates by days left",
+      "description": "Earliest expiry per inventory dependency. Missing metrics are not healthy: use scripts/check.py to verify inventory coverage.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cert-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "certificate_days_remaining",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cert-prometheus"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true
+            },
+            "indexByName": {
+              "certificate_id": 0,
+              "service": 1,
+              "Value": 2,
+              "monitoring": 3,
+              "owner": 4,
+              "renewal_method": 5,
+              "environment": 6
+            },
+            "renameByName": {
+              "Value": "Days left",
+              "certificate_id": "Certificate ID",
+              "service": "Service",
+              "monitoring": "Source",
+              "owner": "Owner",
+              "renewal_method": "Renewal method",
+              "environment": "Environment"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Days left"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1.000000001
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 7.000000001
+                    },
+                    {
+                      "color": "green",
+                      "value": 21.000000001
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "displayName": "Days left",
+            "desc": false
+          }
+        ]
+      }
+    }
+  ]
+}

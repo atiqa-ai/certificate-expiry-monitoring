@@ -1,0 +1,9 @@
+server:
+  listen: :9793
+sources:
+- kind: file
+  name: lab-certificate-files
+  paths:
+  - /certs/backup-client.pem
+  - /certs/lab-ca.pem
+  - /certs/nomad-client.pem

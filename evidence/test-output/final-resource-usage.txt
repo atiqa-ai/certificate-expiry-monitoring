@@ -1,0 +1,7 @@
+NAME                                           CPU %     MEM USAGE / LIMIT     MEM %
+certificate-expiry-monitoring-alertmanager-1   0.12%     12.84MiB / 1.963GiB   0.64%
+certificate-expiry-monitoring-blackbox-1       0.01%     17.28MiB / 1.963GiB   0.86%
+certificate-expiry-monitoring-grafana-1        0.88%     81.59MiB / 1.963GiB   4.06%
+certificate-expiry-monitoring-prometheus-1     0.64%     26.75MiB / 1.963GiB   1.33%
+certificate-expiry-monitoring-tls-lab-1        0.00%     4.738MiB / 1.963GiB   0.24%
+certificate-expiry-monitoring-x509-1           0.00%     9.746MiB / 1.963GiB   0.48%

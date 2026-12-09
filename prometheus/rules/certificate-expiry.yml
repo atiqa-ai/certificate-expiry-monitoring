@@ -1,0 +1,30 @@
+groups:
+- name: certificate-expiry
+  interval: 15s
+  rules:
+  - record: certificate_days_remaining
+    expr: min by (certificate_id, service, owner, renewal_method, monitoring, environment) ((probe_ssl_earliest_cert_expiry{certificate_id!=""} - time()) / 86400 or (x509_cert_not_after{certificate_id!=""} - time()) / 86400)
+
+  - alert: CertificateExpiringIn21Days
+    expr: certificate_days_remaining <= 21 and certificate_days_remaining > 7
+    labels:
+      severity: warning
+    annotations:
+      summary: '{{ $labels.service }} certificate: warning'
+      description: '{{ $labels.certificate_id }} has {{ printf "%.3f" $value }} days remaining. Owner: {{ $labels.owner }}. Renewal: {{ $labels.renewal_method }}. Source: {{ $labels.monitoring }}. See docs/RUNBOOK.md.'
+
+  - alert: CertificateExpiringIn7Days
+    expr: certificate_days_remaining <= 7 and certificate_days_remaining > 1
+    labels:
+      severity: high
+    annotations:
+      summary: '{{ $labels.service }} certificate: high'
+      description: '{{ $labels.certificate_id }} has {{ printf "%.3f" $value }} days remaining. Owner: {{ $labels.owner }}. Renewal: {{ $labels.renewal_method }}. Source: {{ $labels.monitoring }}. See docs/RUNBOOK.md.'
+
+  - alert: CertificateExpiringIn1Day
+    expr: certificate_days_remaining <= 1
+    labels:
+      severity: critical
+    annotations:
+      summary: '{{ $labels.service }} certificate: critical'
+      description: '{{ $labels.certificate_id }} has {{ printf "%.3f" $value }} days remaining. Owner: {{ $labels.owner }}. Renewal: {{ $labels.renewal_method }}. Source: {{ $labels.monitoring }}. See docs/RUNBOOK.md.'
