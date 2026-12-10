@@ -3,7 +3,7 @@
   "uid": "cert-expiry",
   "title": "Certificate Expiry Monitoring",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "timezone": "browser",
   "refresh": "15s",
   "time": {
@@ -15,7 +15,7 @@
       "id": 1,
       "type": "table",
       "title": "Certificates by days left",
-      "description": "Earliest expiry per inventory dependency. Missing metrics are not healthy: use scripts/check.py to verify inventory coverage.",
+      "description": "Earliest certificate expiry per inventory dependency. Red: <=1 day; orange: <=7 days; yellow: <=21 days; green: >21 days. Missing data is not healthy.",
       "gridPos": {
         "x": 0,
         "y": 0,
@@ -89,6 +89,12 @@
                 "value": 2
               },
               {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
                 "id": "thresholds",
                 "value": {
                   "mode": "absolute",
@@ -99,15 +105,15 @@
                     },
                     {
                       "color": "orange",
-                      "value": 1.000000001
+                      "value": 1.0000000000000002
                     },
                     {
                       "color": "yellow",
-                      "value": 7.000000001
+                      "value": 7.000000000000001
                     },
                     {
                       "color": "green",
-                      "value": 21.000000001
+                      "value": 21.000000000000004
                     }
                   ]
                 }
@@ -115,8 +121,13 @@
               {
                 "id": "custom.cellOptions",
                 "value": {
-                  "type": "color-background"
+                  "type": "color-background",
+                  "mode": "basic"
                 }
+              },
+              {
+                "id": "noValue",
+                "value": "UNKNOWN"
               }
             ]
           }
@@ -130,6 +141,253 @@
             "desc": false
           }
         ]
+      }
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "Probe and scrape status",
+      "description": "TLS probe and Prometheus scrape health. UP=1, DOWN=0, UNKNOWN=-1. A missing target must not be treated as healthy.",
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 24,
+        "h": 13
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cert-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "label_replace((probe_success{job=\"tls-endpoints\"} or on(job,instance) (up{job=\"tls-endpoints\"} * 0 - 1)), \"check_type\", \"TLS probe\", \"job\", \".*\") or label_replace(up{job=~\"tls-endpoints|x509-files\"}, \"check_type\", \"Scrape\", \"job\", \".*\")",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cert-prometheus"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "environment": true,
+              "monitoring": true,
+              "owner": true,
+              "renewal_method": true
+            },
+            "indexByName": {
+              "check_type": 0,
+              "certificate_id": 1,
+              "service": 2,
+              "instance": 3,
+              "job": 4,
+              "Value": 5
+            },
+            "renameByName": {
+              "check_type": "Check",
+              "certificate_id": "Certificate ID",
+              "service": "Service",
+              "instance": "Target",
+              "job": "Scrape job",
+              "Value": "Status"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "UNKNOWN",
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "-1": {
+                        "text": "UNKNOWN",
+                        "color": "gray",
+                        "index": 0
+                      },
+                      "0": {
+                        "text": "DOWN",
+                        "color": "red",
+                        "index": 1
+                      },
+                      "1": {
+                        "text": "UP",
+                        "color": "green",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "displayName": "Check",
+            "desc": false
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "type": "table",
+      "title": "Active alerts",
+      "description": "All currently firing expiry and monitoring-health alerts. No rows means no firing alerts returned by a successful query; check monitoring health separately.",
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 24,
+        "h": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "cert-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "ALERTS{alertstate=\"firing\"}",
+          "format": "table",
+          "instant": true,
+          "range": false,
+          "datasource": {
+            "type": "prometheus",
+            "uid": "cert-prometheus"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "__name__": true,
+              "Value": true,
+              "alertstate": true,
+              "environment": true,
+              "monitoring": true,
+              "renewal_method": true,
+              "category": true,
+              "source_kind": true
+            },
+            "indexByName": {
+              "alertname": 0,
+              "severity": 1,
+              "certificate_id": 2,
+              "service": 3,
+              "instance": 4,
+              "job": 5,
+              "source_name": 6,
+              "reason": 7,
+              "owner": 8
+            },
+            "renameByName": {
+              "alertname": "Alert",
+              "severity": "Severity",
+              "certificate_id": "Certificate ID",
+              "service": "Service",
+              "instance": "Target",
+              "job": "Job",
+              "source_name": "Certificate source",
+              "reason": "Error reason",
+              "owner": "Owner"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "-",
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severity"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "critical": {
+                        "text": "CRITICAL",
+                        "color": "red",
+                        "index": 0
+                      },
+                      "high": {
+                        "text": "HIGH",
+                        "color": "orange",
+                        "index": 1
+                      },
+                      "warning": {
+                        "text": "WARNING",
+                        "color": "yellow",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true
       }
     }
   ]
