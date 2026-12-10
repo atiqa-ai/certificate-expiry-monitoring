@@ -141,6 +141,16 @@ See the [execution record](docs/test-results.md), [screenshots](evidence/screens
 
 See the [final validation](evidence/test-output/review-final-validation.txt), [historical firing alerts](evidence/test-output/review-all-historical-health-alerts.txt) and [final health check](evidence/test-output/review-final-health-check.txt). The isolated clean-source test was performed before the review changes; the updated stack passed in-place regression testing.
 
+## Original lab demonstration — selected evidence
+
+![Grafana critical certificate dashboard](evidence/screenshots/08-self-signed-critical-dashboard.png)
+
+![Mattermost firing certificate expiry notifications](evidence/screenshots/06-mattermost-firing.png)
+
+![Mattermost resolved certificate expiry notifications](evidence/screenshots/09-resolved.png)
+
+![Grafana recovered certificate dashboard](evidence/screenshots/10-grafana-recovered.png)
+
 ## References
 
 - Blackbox configuration: https://github.com/prometheus/blackbox_exporter/blob/v0.30.0/CONFIGURATION.md
