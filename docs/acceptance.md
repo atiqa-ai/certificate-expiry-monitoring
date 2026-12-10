@@ -1,6 +1,6 @@
 # Requirements traceability and handover
 
-Status as of December 9, 2026: **core lab implementation and functional validation demonstrated; formal review and submission pending.** No production access or execution. See [actual test results](test-results.md).
+Status as of December 10, 2026: **mentor review received; requested technical changes implemented and validated in the lab; final acceptance pending.** No production access or execution. See [actual test results](test-results.md).
 
 | Original criterion | Repository implementation | Required verification |
 |---|---|---|
@@ -27,11 +27,26 @@ Status as of December 9, 2026: **core lab implementation and functional validati
 - All three alert thresholds fired; Mattermost firing and resolved messages observed across all severities; Grafana risk and recovered states captured.
 - One-day self-signed fixture and five-certificate recovery demonstrated; all eight dependencies returned to healthy status.
 - Clean-source one-command deployment and original stack restoration passed on the existing VM; individual exporter automatic restart verified.
-- Pending: final credential review and exposed webhook revocation, mentor inventory/renewal procedure review, PR submission and formal acceptance. Weekly check-in and escalation obligations remain; actual mentor communication is not established by the lab results.
+- Mentor reviewed the inventory, implementation and renewal runbook in [PR #1](https://github.com/atiqa-ai/certificate-expiry-monitoring/pull/1) and requested two improvements. Final acceptance, production-owner approval, and confirmation of credential review/revocation remain pending. Weekly check-in and escalation obligations remain.
+
+## Mentor review follow-up — December 10, 2026
+
+| Requested change | Verified evidence |
+|---|---|
+| Endpoint probe failure | [Historical firing](../evidence/test-output/review-all-historical-health-alerts.txt): five endpoint IDs |
+| Blackbox and X.509 scrape failure | Same historical query: five endpoint scrapes and one X.509 scrape; [Mattermost](../evidence/screenshots/15-mattermost-exporter-firing-resolved.png) |
+| File read error (version-compatible metric) | [Invalid file test](../evidence/test-output/review-invalid-certificate-test.txt); [notifications](../evidence/screenshots/16-mattermost-certificate-file-error.png) |
+| Persistent missing metric (additional safeguard) | [Missing file test](../evidence/test-output/review-certificate-file-failure.txt) |
+| Promtool tests | [Final validation](../evidence/test-output/review-final-validation.txt) |
+| New firing notification | [Mattermost evidence](../evidence/screenshots/15-mattermost-exporter-firing-resolved.png) |
+| All four expiry colors; probe/scrape status; active alerts | [Three-panel dashboard](../evidence/screenshots/31-grafana-all-thresholds-and-active-alerts.png) |
+| Provisioned dashboard and final recovery | [Final health check](../evidence/test-output/review-final-health-check.txt); existing repository provisioning retained |
+
+All mandatory technical changes demonstrated in the lab. Optional merge into main is deferred until mentor approval.
 
 ## Submission
 
 1. Confirm `git status` and `git check-ignore runtime/secrets/mattermost-url` before staging. Never stage runtime directories or secrets. Review staged diff and screenshots for sensitive content.
-2. Use the mentor's assigned repository or an authorized personal lab repository. Branch from its default branch, commit source and actual evidence, push the feature branch and open the PR against the agreed base. Do not assume or create a production repository.
-3. Use `.github/pull_request_template.md`. Include actual results and limitations, and ask the mentor to review the inventory. Record the review in `inventory/README.md` after confirmation.
+2. Update the existing feature branch `feature/certificate-expiry-monitoring` and [PR #1](https://github.com/atiqa-ai/certificate-expiry-monitoring/pull/1); do not create a duplicate PR. Merge only after approval.
+3. Include actual review-phase results and limitations in the existing PR; request re-review and record final acceptance only after confirmation.
 4. Report actual status at weekly check-ins; raise milestones more than three days late. One-day technical completion does not waive these ground rules. Mentor sign-off cannot be claimed before receipt.

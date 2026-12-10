@@ -92,3 +92,27 @@ python3 scripts/check.py --scenario baseline --wait 180
 Check Mattermost for the resolved messages and Grafana for the healthy remaining days. Record before/after expiry timestamps and any failures in `docs/test-results.md`.
 
 Reference: https://docs.openssl.org/3.5/man1/openssl-x509/
+
+## 5. Respond to monitoring-health alerts
+
+A missing expiry metric is not evidence of renewal. Treat monitoring loss as an operational incident, identify the affected job/source/certificate and restore visibility before closing it.
+
+| Alert | Diagnosis and action |
+|---|---|
+| CertificateEndpointProbeFailed | Check endpoint availability, DNS, TLS trust/hostname and Blackbox probe output. `up=1` with `probe_success=0` indicates a successful scrape but failed probe. Restore the endpoint or correct its TLS/network configuration. |
+| CertificateExporterScrapeFailed | Inspect Prometheus Targets, exporter status, network/DNS and scrape errors. A Blackbox outage can affect five scrape targets; X.509 exporter outage affects the file scrape job. Restore the exporter and confirm `up=1`. |
+| CertificateFileReadError | Inspect X.509 source error reasons, configured paths, file readability and certificate format. Restore a valid authorized certificate. The cumulative counter need not reset; the alert clears when the five-minute window contains no new errors. |
+| CertificateMetricMissing | Compare expected inventory IDs against raw expiry metrics. Check file paths, relabel mappings and source health. Restore the missing dependency and verify its expiry series returns. The lab file rule explicitly enumerates CERT-006/007/008; update it when adding file dependencies. |
+
+Lab diagnostics (run in the repository on the VM):
+
+```bash
+docker compose ps
+docker compose logs --tail=100 blackbox x509
+python3 scripts/check.py --scenario baseline --wait 180
+curl -fsSG http://127.0.0.1:19090/api/v1/query --data-urlencode 'query=ALERTS'
+```
+
+In Prometheus, inspect `probe_success{job="tls-endpoints"}`, `up{job=~"tls-endpoints|x509-files"}`, `x509_source_errors_total`, `x509_cert_not_after` and `certificate_days_remaining`. Use the configured port if overridden. Verify all expected series, all six scrape targets, five successful probes, eight inventory IDs, an empty ALERTS vector, Grafana and Mattermost resolution. `scripts/check.py` checks the expiry family; the separate ALERTS query checks monitoring-health state too. Do not silence or reset counters just to obtain a passing result.
+
+Lab break/fix: stop only `tls-lab` or an individual exporter using `docker compose stop <service>`; restore with `docker compose start <service>` even if the test fails. For file testing preserve a backup outside the watched directory, temporarily move or replace only the lab backup-client fixture, restore the original and verify its SHA-256. Never modify real certificates or the shared CA for this demonstration. Capture the firing and resolved notifications. Full Prometheus/Alertmanager outages require an independent monitoring mechanism outside this lab scope.

@@ -26,3 +26,20 @@ Actual lab screenshots, organized in test sequence. All PNG bytes are unchanged;
 - CERT-006 critical FIRING notification and CERT-005 RESOLVED notification are not directly visible in these screenshots. The critical dashboard, OpenSSL output and automated checks are complementary evidence.
 - The screenshots represent lab testing, not production deployment. Review personal browser/account details before public sharing.
 - Keep the existing VM terminal evidence in `../test-output/`.
+
+## Mentor review phase — December 10, 2026
+
+| Screenshot | Evidence |
+|---|---|
+| [17-grafana-enhanced-dashboard.png](17-grafana-enhanced-dashboard.png) | Healthy provisioned three-panel dashboard, eight certificates and eleven UP checks. |
+| [18a-grafana-endpoint-probe-down.png](18a-grafana-endpoint-probe-down.png) | Five probes DOWN while six scrapes remain UP; only three file expiry series visible. |
+| [23-alertmanager-exporter-failure.png](23-alertmanager-exporter-failure.png) | Five Blackbox scrape failure alert groups routed to Mattermost. |
+| [24-prometheus-scrape-failure.png](24-prometheus-scrape-failure.png) | Partial scrape failure snapshot: two Blackbox targets DOWN; X.509 UP. |
+| [25-prometheus-targets-recovered.png](25-prometheus-targets-recovered.png) | All six scrape targets recovered. |
+| [20-grafana-final-recovered.png](20-grafana-final-recovered.png) | Healthy dashboard following monitoring failure recovery, before final expiry demo. |
+| [15-mattermost-exporter-firing-resolved.png](15-mattermost-exporter-firing-resolved.png) | Visible scrape failure FIRING and RESOLVED messages. |
+| [16-mattermost-certificate-file-error.png](16-mattermost-certificate-file-error.png) | File error FIRING and RESOLVED; missing-metric RESOLVED for CERT-006. |
+| [31-grafana-all-thresholds-and-active-alerts.png](31-grafana-all-thresholds-and-active-alerts.png) | All four expiry colors, eleven UP checks and five firing expiry alerts. |
+| [32-mattermost-final-expiry-recovery.png](32-mattermost-final-expiry-recovery.png) | All five expiry alerts show RESOLVED notifications. |
+
+Historical endpoint and X.509 firing evidence is available in the terminal logs; no separate screenshot is required for each alert instance.

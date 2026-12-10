@@ -1,0 +1,101 @@
+2026-12-10T18:43:25.063997+00:00
+CERT-006 metric available: True
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:43:40.082184+00:00
+CERT-006 metric available: True
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:43:55.096895+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:44:10.107840+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:44:25.118098+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:44:40.128591+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:44:55.142787+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:45:10.152166+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:45:25.162272+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:45:40.173084+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:45:55.183636+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:46:10.195804+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:46:25.207525+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:46:40.224282+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:46:55.236194+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: []
+
+2026-12-10T18:47:10.248079+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: ['CertificateMetricMissing']
+
+2026-12-10T18:47:25.260259+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: ['CertificateMetricMissing']
+
+2026-12-10T18:47:40.272450+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: ['CertificateMetricMissing']
+
+2026-12-10T18:47:55.284011+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: ['CertificateMetricMissing']
+
+2026-12-10T18:48:10.293765+00:00
+CERT-006 metric available: False
+X509 scrape: ['1']
+Firing alerts: ['CertificateMetricMissing']
+
+Alerts observed during test: ['CertificateMetricMissing']

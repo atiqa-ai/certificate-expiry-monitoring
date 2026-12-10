@@ -1,6 +1,6 @@
 # Test results — execution record
 
-Lab VM: ubuntu-2 | Execution dates: December 8–9, 2026 | Commit: assigned at submission
+Lab VM: ubuntu-2 | Execution dates: December 8–10, 2026 | Commit: assigned at submission
 
 Results below are based on observed lab command output and screenshots. Links point to the evidence collected in the VM repository.
 
@@ -19,11 +19,11 @@ Results below are based on observed lab command output and screenshots. Links po
 | TC11 Grafana | Required panel shows both sources sorted, thresholds correct | PASS | [Critical state](../evidence/screenshots/08-self-signed-critical-dashboard.png), [Recovered state](../evidence/screenshots/10-grafana-recovered.png) |
 | TC12 Recovery | New expiry values equal OpenSSL metadata | PASS | [Recovery](../evidence/test-output/05-recovery.txt), [Recovered baseline](../evidence/test-output/06-recovered-baseline.txt) |
 | TC13 Resolution | Firing alerts clear; resolved messages received | PASS across all severities | [Resolved messages](../evidence/screenshots/09-resolved.png), [Inactive rules](../evidence/screenshots/11-prometheus-recovered.png), [Empty groups](../evidence/screenshots/12-alertmanager-recovered.png) |
-| TC14 Coverage | All configured IDs present; missing series not treated healthy | PASS for healthy coverage; deliberate missing-series fault not independently tested | [Final baseline](../evidence/test-output/08-final-baseline.txt) |
+| TC14 Coverage | All configured IDs present; missing series not treated healthy | PASS; deliberate missing-series fault verified during review | [Final baseline](../evidence/test-output/08-final-baseline.txt) |
 | TC15 Fresh checkout | Re-run setup from clean copy/VM | PASS (staged source snapshot, existing VM) | [Clean baseline](../evidence/test-output/10-clean-baseline.txt), [Original restoration](../evidence/test-output/11-original-restoration.txt) |
 | TC16 Security | No secret/private key in Git staging or evidence | Preliminary pattern scan and exclusions passed; token revocation and final manual review pending | Local Git checks |
 | TC17 Runbook | All renewal methods reviewed | Procedures documented; service-owner review pending | [Runbook](RUNBOOK.md) |
-| TC18 Mentor | Inventory checked by mentor | PENDING REVIEW | [Inventory review](../inventory/README.md) |
+| TC18 Mentor | Inventory checked by mentor | REVIEWED; final acceptance pending | [Inventory review](../inventory/README.md) |
 | TC19 Restart | Individual exporter recovers automatically | PASS | [Restart test](../evidence/test-output/automatic-recovery-test.txt), [Post-restart baseline](../evidence/test-output/post-restart-verification.txt) |
 
 ## Actual execution record
@@ -38,4 +38,22 @@ Results below are based on observed lab command output and screenshots. Links po
 - Reproducibility: a separate Compose project with new runtime files, network and volumes passed baseline checks. The original stack was restored and passed verification. Isolated Mattermost delivery and dashboard rendering were not independently tested.
 - Issues and fixes: rule summary annotations corrected; webhook loopback address corrected for lab forwarding; stopped containers restored; restart policies persisted. Initial connection and metric convergence messages cleared before successful checks.
 - Limitations: NGINX and certificate fixtures represent the named services; no live production services, real backups, live Certbot or Vault PKI issuance, automated renewal or production deployment tested.
-- Mentor review and PR link: pending.
+- Mentor review received on December 10; changes requested in [PR #1](https://github.com/atiqa-ai/certificate-expiry-monitoring/pull/1). Final acceptance pending.
+
+## Review-phase execution record — December 10, 2026
+
+| Test | Actual result | Evidence |
+|---|---|---|
+| Health unit tests and original regression | PASS; both suites | [Final validation](../evidence/test-output/review-final-validation.txt) |
+| Endpoint probe failure | PASS; five firing instances | [Historical firing](../evidence/test-output/review-all-historical-health-alerts.txt) |
+| Blackbox scrape failure | PASS; five firing instances | [Alertmanager](../evidence/screenshots/23-alertmanager-exporter-failure.png) |
+| X.509 scrape failure | PASS; one firing instance and healthy recovery | [Historical firing](../evidence/test-output/review-x509-historical-firing.txt), [Recovery](../evidence/test-output/review-x509-recovery.txt) |
+| Missing certificate file | PASS; CERT-006 expiry series disappeared with exporter UP; missing-metric alert fired | [Failure](../evidence/test-output/review-certificate-file-failure.txt) |
+| Invalid certificate | PASS; `no_certificate_found` counter increased to 1, file error alert fired while exporter UP | [Test](../evidence/test-output/review-invalid-certificate-test.txt), [Notifications](../evidence/screenshots/16-mattermost-certificate-file-error.png) |
+| Certificate restoration | PASS; original file SHA-256 matched after controlled file tests | [Recovery](../evidence/test-output/review-invalid-certificate-recovery.txt) |
+| Dashboard | PASS; four colors, 11 checks, five active expiry alerts | [Dashboard](../evidence/screenshots/31-grafana-all-thresholds-and-active-alerts.png) |
+| Final expiry demonstration | PASS; five injected risks and all five resolved notifications | [Demo recovery](../evidence/test-output/review-final-demo-recovery.txt), [Mattermost](../evidence/screenshots/32-mattermost-final-expiry-recovery.png) |
+| Final baseline | PASS; eight certificates, six scrapes, five probes; all seven alerts inactive | [Health check](../evidence/test-output/review-final-health-check.txt) |
+| Notification counters | 36 operations; zero recorded failures in final observed counter interval | [Metrics](../evidence/test-output/review-final-notification-metrics.txt) |
+
+The historical query returned 13 distinct firing series across four health rules, not 13 simultaneous incidents. File removal did not raise the source error counter; persistent coverage detection caught it. Malformed content independently triggered the source error rule. Final regression ran on the existing stack; the earlier isolated clean-source setup was not repeated for the review revision. No production or full monitoring-system outage testing is claimed.

@@ -6,4 +6,4 @@ Run `bash scripts/inventory-status.sh` after setup/renewal to generate `runtime/
 
 For production handover, the authorized engineer fills real endpoints, paths, owners, issuers, dates and procedures; config targets and file mappings must match. No production discovery is permitted in this lab.
 
-Mentor review: **PENDING**. Reviewer: ______. Date: ______. Review/PR link: ______. Corrections: ______. Do not mark approved until confirmed.
+Mentor review: **REVIEWED — changes requested**. Date: December 10, 2026. Review/PR: [PR #1](https://github.com/atiqa-ai/certificate-expiry-monitoring/pull/1). The mentor acknowledged the eight-entry inventory and alert metadata; requested monitoring-health alerts and dashboard improvements. Final approval and production owner confirmation remain pending.

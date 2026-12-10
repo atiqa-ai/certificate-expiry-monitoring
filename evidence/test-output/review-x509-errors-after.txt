@@ -1,0 +1,17 @@
+x509_source_errors_total{reason="api_error",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="bad_crl",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="bad_der",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="bad_jks",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="bad_passphrase",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="bad_pem",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="bad_pkcs12",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="broken_symlink",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="decode_failed",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="no_certificate_found",source_kind="file",source_name="lab-certificate-files"} 1
+x509_source_errors_total{reason="not_found",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="out_of_scope_symlink",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="parse_timeout",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="permission_denied",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="rate_limited",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="read_failed",source_kind="file",source_name="lab-certificate-files"} 0
+x509_source_errors_total{reason="walk_error",source_kind="file",source_name="lab-certificate-files"} 0

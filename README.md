@@ -49,7 +49,7 @@ Grafana username: `admin`; initial password is in `runtime/secrets/grafana-passw
 ## Inventory and monitoring
 
 - `inventory/certificate-inventory-template.csv`: blank inventory template for mentor and engineer review.
-- `inventory/lab-certificates.csv`: eight example entries with owners, intended renewal methods and monitoring mappings. Review status is pending in `inventory/README.md`.
+- `inventory/lab-certificates.csv`: eight example entries with owners, intended renewal methods and monitoring mappings. Mentor review is recorded in `inventory/README.md`; final acceptance remains pending.
 - `runtime/inventory-status.csv`: generated actual metadata (issuer, expiry UTC, serial) after setup/renewal. Run `bash scripts/inventory-status.sh` to refresh.
 - `prometheus/targets/tls-endpoints.yml` defines the HTTPS targets and metadata; `x509/config.yml` lists certificate paths; `prometheus/prometheus.yml` maps each file path to its inventory metadata. Keep all three and the inventory synchronized. A real public endpoint would use the `public_https` module with system trust instead of the lab CA; production configuration belongs to the authorized engineer.
 
@@ -62,7 +62,7 @@ x509_cert_not_after
 certificate_days_remaining
 ```
 
-Days remaining = (expiry Unix timestamp − current Unix timestamp) / 86400. The recording rule groups the earliest value by inventory ID and stable metadata, avoiding alert identity changes when certificate serial numbers change. Missing metrics are not healthy; the coverage check fails if any expected series disappears or TLS probes fail. The stack does not send additional missing-probe alerts (not requested); verify coverage as part of operational checks.
+Days remaining = (expiry Unix timestamp − current Unix timestamp) / 86400. The recording rule groups the earliest value by inventory ID and stable metadata, avoiding alert identity changes when certificate serial numbers change. Missing metrics are not healthy; the coverage check fails if any expected series disappears or TLS probes fail. Monitoring-health rules now alert on failed probes, failed scrapes, new file-source errors and missing expiry metrics for configured dependencies.
 
 ## Alerting and visualization
 
@@ -72,7 +72,18 @@ Days remaining = (expiry Unix timestamp − current Unix timestamp) / 86400. The
 | CertificateExpiringIn7Days | >1 and <=7 | high |
 | CertificateExpiringIn1Day | <=1 (including expired) | critical |
 
-Ranges are mutually exclusive. A severity change resolves the previous alert and fires the next. Threshold evaluation uses fractional days; displayed rounded values can differ near boundaries. The rule interval and scrape interval are 15 seconds. Alertmanager sends firing and resolved notifications to the lab Mattermost webhook; group wait is 5 seconds and group interval 15 seconds. Delivery still requires visual confirmation in Mattermost. Grafana provisions the dashboard **Certificate Expiry Monitoring**, with the mandatory **Certificates by days left** table, ordered by urgency. Confirm actual rendering in the browser.
+Ranges are mutually exclusive. A severity change resolves the previous alert and fires the next. Threshold evaluation uses fractional days; displayed rounded values can differ near boundaries. The rule interval and scrape interval are 15 seconds. Alertmanager sends firing and resolved notifications to the lab Mattermost webhook; group wait is 5 seconds and group interval 15 seconds. Delivery still requires visual confirmation in Mattermost. Grafana provisions the dashboard **Certificate Expiry Monitoring**, with three panels: **Certificates by days left**, **Probe and scrape status**, and **Active alerts**. The expiry table uses red (<=1), orange (>1 and <=7), yellow (>7 and <=21), and green (>21). The status panel distinguishes UP, DOWN and UNKNOWN. The active alerts panel uses `ALERTS{alertstate="firing"}`. The dashboard is provisioned from the repository.
+
+### Monitoring-health alerts
+
+| Alert | Condition | Timing |
+|---|---|---|
+| CertificateEndpointProbeFailed | `probe_success{job="tls-endpoints"} == 0` | 3 minutes |
+| CertificateExporterScrapeFailed | `up{job=~"tls-endpoints\|x509-files"} == 0` | 2 minutes |
+| CertificateFileReadError | `increase(x509_source_errors_total{job="x509-files",source_kind="file"}[5m]) > 0` | New errors within 5 minutes |
+| CertificateMetricMissing | Expected expiry series absent while scrape target is reachable (excludes failed endpoint probes) | 3 minutes |
+
+X.509 Exporter v4.2.4 exposes `x509_source_errors_total` instead of the former `x509_read_errors`. A counter increase detects recent source errors without permanently alerting on historical errors. Removing a file did not increment the counter in the lab; the missing-metric rule detected the resulting coverage loss. The rule explicitly covers CERT-006, CERT-007 and CERT-008 for file monitoring; update it when the inventory changes. It does not detect targets removed entirely from scrape configuration or a complete Prometheus/Alertmanager outage. See the [runbook](docs/RUNBOOK.md) for diagnosis.
 
 ## Required failure and recovery demo
 
@@ -94,7 +105,7 @@ Expected: 5 successful probes, 6 scrape targets (five probes plus one file expor
 
 ## Validation, evidence and handover
 
-`bash scripts/validate.sh` reruns config checks and 16 unit scenarios (healthy, exact thresholds, intermediate values, zero and negative days on both sources). `python3 scripts/check.py --wait 180` verifies current live monitoring. See [test results](docs/test-results.md) and [evidence instructions](evidence/README.md). Only record a PASS after the actual test is observed. See [runbook](docs/RUNBOOK.md) for Certbot, Vault PKI and manual renewal. See [requirements and handover](docs/acceptance.md) for the traceability checklist and pull request instructions.
+`bash scripts/validate.sh` reruns config checks and both unit suites: 16 original expiry scenarios and 11 monitoring-health scenarios (36 health alert assertions). `python3 scripts/check.py --wait 180` verifies current live monitoring. See [test results](docs/test-results.md) and [evidence instructions](evidence/README.md). Only record a PASS after the actual test is observed. See [runbook](docs/RUNBOOK.md) for Certbot, Vault PKI and manual renewal. See [requirements and handover](docs/acceptance.md) for the traceability checklist and pull request instructions.
 
 For troubleshooting: `docker compose ps` and `docker compose logs --tail=100 <service>` (redact secrets). If the webhook is incorrect, edit it securely: make the file writable only to you, replace contents without echoing it to history, restore read-only mode and recreate Alertmanager (`docker compose up -d --force-recreate alertmanager`). If the host cannot resolve the webhook, check the container network and lab Mattermost settings. Do not paste a webhook or private key into issues, screenshots or chat.
 
@@ -102,7 +113,7 @@ Stop only this lab with `docker compose down` from this directory. This retains 
 
 ## Scope and status
 
-Only representative lab endpoints, certificate file samples, monitoring, notifications, Grafana, renewal instructions and evidence are included. No actual service deployment of S3/Vault/Consul/Nomad, production integration, auto-renewal, backup implementation or CI/CD pipeline. Live Certbot and Vault issuance are documented, not claimed as tested. Lab execution on December 8–9, 2026 demonstrated healthy monitoring, all three alert thresholds, firing and resolved Mattermost notifications, critical-file escalation, certificate replacement and recovery, and isolated clean-source deployment. Mentor inventory review, production-specific runbook approval and PR submission remain pending.
+Only representative lab endpoints, certificate file samples, monitoring, notifications, Grafana, renewal instructions and evidence are included. No actual service deployment of S3/Vault/Consul/Nomad, production integration, auto-renewal, backup implementation or CI/CD pipeline. Live Certbot and Vault issuance are documented, not claimed as tested. Lab execution on December 8–9, 2026 demonstrated healthy monitoring, all three alert thresholds, firing and resolved Mattermost notifications, critical-file escalation, certificate replacement and recovery, and isolated clean-source deployment. Mentor reviewed the implementation in [PR #1](https://github.com/atiqa-ai/certificate-expiry-monitoring/pull/1) and requested monitoring-health and Grafana improvements. These were implemented and validated on December 10, 2026; final re-review and production-specific approval remain pending.
 
 ## Verified lab outcomes
 
@@ -111,7 +122,9 @@ Only representative lab endpoints, certificate file samples, monitoring, notific
 | Inventory coverage | 8/8 lab dependencies (5 endpoints, 3 files) |
 | Scrape targets / TLS probes | 6/6 healthy; 5/5 successful |
 | Injected expiry risks | 5 certificate dependencies; 0 after recovery |
-| Notification metrics | 10 operations and 0 recorded failures in the observed post-restart interval |
+| Notification metrics | 36 operations and 0 recorded failures in the final review-phase observation interval |
+| Monitoring-health rules | 4/4 fired during live tests; 13 distinct historical firing instances |
+| Final rules and dashboard | 8/8 rules healthy, 7/7 alerts inactive; 3/3 panels verified |
 | Container footprint | Approximately 152.94 MiB combined memory at the recorded snapshot |
 | Restart resilience | Blackbox running at the 10-second check; restart count 0 to 1 |
 | Reproducibility | Clean staged-source snapshot deployed with separate ports and volumes; original baseline restored |
@@ -119,6 +132,14 @@ Only representative lab endpoints, certificate file samples, monitoring, notific
 All six services have `restart: unless-stopped`. The process-failure test does not establish full VM reboot recovery. Mattermost delivery and Grafana rendering were demonstrated on the original stack, not separately on the isolated deployment. The 24-hour self-signed certificate was tested using lab fixtures; no live Certbot or Vault PKI issuance or real backup recovery was executed.
 
 See the [execution record](docs/test-results.md), [screenshots](evidence/screenshots/README.md) and [handover checklist](docs/acceptance.md).
+
+### Review-phase evidence
+
+![All expiry thresholds and active alerts](evidence/screenshots/31-grafana-all-thresholds-and-active-alerts.png)
+
+![Monitoring failure and recovery notifications](evidence/screenshots/15-mattermost-exporter-firing-resolved.png)
+
+See the [final validation](evidence/test-output/review-final-validation.txt), [historical firing alerts](evidence/test-output/review-all-historical-health-alerts.txt) and [final health check](evidence/test-output/review-final-health-check.txt). The isolated clean-source test was performed before the review changes; the updated stack passed in-place regression testing.
 
 ## References
 

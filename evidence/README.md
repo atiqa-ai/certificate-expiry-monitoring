@@ -1,6 +1,6 @@
 # Evidence index
 
-Actual lab screenshots and terminal results from December 8–9, 2026 are stored under [screenshots](screenshots/README.md) and [test-output](test-output/README.md). See [test results](../docs/test-results.md) for the acceptance mapping.
+Actual lab screenshots and terminal results from December 8–10, 2026 are stored under [screenshots](screenshots/README.md) and [test-output](test-output/README.md). See [test results](../docs/test-results.md) for the acceptance mapping.
 
 | Evidence | Purpose |
 |---|---|
@@ -17,3 +17,9 @@ Actual lab screenshots and terminal results from December 8–9, 2026 are stored
 | [Notification metrics](test-output/final-notification-metrics.txt) | Observed delivery counters |
 
 Keep runtime secrets, private keys and actual webhook URLs out of Git. Inspect text logs and images before publishing. Some logs include normal startup retries or failed intermediate checks; interpret them together with the final successful verification, rather than removing failures. Use `set -o pipefail` when capturing new command output with `tee`.
+
+## Mentor review evidence
+
+- [Review-phase screenshots](screenshots/README.md#mentor-review-phase--december-10-2026)
+- [Review-phase terminal evidence](test-output/README.md#mentor-review-phase--december-10-2026)
+- [Review acceptance mapping](../docs/acceptance.md#mentor-review-follow-up--december-10-2026)

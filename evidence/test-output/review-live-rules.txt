@@ -1,0 +1,10 @@
+certificate_days_remaining | Health: ok | State: recording
+CertificateExpiringIn21Days | Health: ok | State: inactive
+CertificateExpiringIn7Days | Health: ok | State: inactive
+CertificateExpiringIn1Day | Health: ok | State: inactive
+CertificateEndpointProbeFailed | Health: ok | State: inactive
+CertificateExporterScrapeFailed | Health: ok | State: inactive
+CertificateFileReadError | Health: ok | State: inactive
+CertificateMetricMissing | Health: ok | State: inactive
+PASS: All eight rules loaded and healthy.
+PASS: All seven alerting rules inactive at baseline.
