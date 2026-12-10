@@ -1,4 +1,3 @@
  Container certificate-expiry-monitoring-prometheus-run-4a44cbd00c75 Creating
  Container certificate-expiry-monitoring-prometheus-run-4a44cbd00c75 Created
   SUCCESS
-
