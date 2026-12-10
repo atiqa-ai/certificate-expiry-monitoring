@@ -1,0 +1,11 @@
+New source errors: []
+X509 scrape: ['1']
+Firing file error alerts: 0
+New source errors: [('no_certificate_found', '1.008659649122807')]
+X509 scrape: ['1']
+Firing file error alerts: 0
+New source errors: [('no_certificate_found', '1.0087298245614036')]
+X509 scrape: ['1']
+Firing file error alerts: 1
+PASS: CertificateFileReadError is firing.
+PASS: X509 exporter remains reachable.

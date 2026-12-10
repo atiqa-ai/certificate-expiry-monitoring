@@ -1,0 +1,9 @@
+Certificates by days left | Series: 8
+Probe and scrape status | Series: 11
+Active alerts | Series: 0
+PASS: All eight Prometheus rules healthy.
+PASS: All seven alerting rules inactive.
+PASS: All eight certificates healthy.
+PASS: All eleven monitoring checks healthy.
+PASS: All three dashboard queries operational.
+PASS: No pending or firing alerts.

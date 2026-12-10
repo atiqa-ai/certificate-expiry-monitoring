@@ -1,0 +1,20 @@
+modules:
+  lab_https:
+    prober: http
+    timeout: 5s
+    http:
+      method: GET
+      valid_status_codes:
+      - 200
+      fail_if_not_ssl: true
+      tls_config:
+        ca_file: /certs/lab-ca.pem
+        insecure_skip_verify: false
+  public_https:
+    prober: http
+    timeout: 5s
+    http:
+      method: GET
+      fail_if_not_ssl: true
+      tls_config:
+        insecure_skip_verify: false

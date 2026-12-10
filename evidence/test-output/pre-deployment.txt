@@ -1,0 +1,22 @@
+Certificate Expiry Monitoring - Pre-deployment
+Tue Dec  8 04:31:47 PM UTC 2026
+ubuntu-2
+               total        used        free      shared  buff/cache   available
+Mem:           2.0Gi       1.5Gi       108Mi        65Mi       559Mi       450Mi
+Swap:          2.0Gi       491Mi       1.5Gi
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv   24G  8.3G   15G  38% /
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.0
+alertmanager
+blackbox
+grafana
+prometheus
+tls-lab
+x509
+grafana/grafana:12.4.3
+nginx:1.28-alpine
+quay.io/prometheus/blackbox-exporter:v0.30.0
+quay.io/enix/x509-certificate-exporter:4.2.4
+prom/prometheus:v3.13.5
+prom/alertmanager:v0.33.0

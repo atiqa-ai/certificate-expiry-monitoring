@@ -1,0 +1,4 @@
+subject=CN = backup-client.cert.test
+issuer=CN = backup-client.cert.test
+notBefore=Dec  9 16:40:31 2026 GMT
+notAfter=Dec 10 16:40:31 2026 GMT

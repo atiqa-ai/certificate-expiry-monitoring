@@ -1,0 +1,6 @@
+alertmanager_notifications_failed_total{integration="mattermost",reason="clientError"} 0
+alertmanager_notifications_failed_total{integration="mattermost",reason="contextCanceled"} 0
+alertmanager_notifications_failed_total{integration="mattermost",reason="contextDeadlineExceeded"} 0
+alertmanager_notifications_failed_total{integration="mattermost",reason="other"} 0
+alertmanager_notifications_failed_total{integration="mattermost",reason="serverError"} 0
+alertmanager_notifications_total{integration="mattermost"} 5

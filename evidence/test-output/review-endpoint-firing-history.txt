@@ -1,0 +1,108 @@
+{
+    "status": "success",
+    "data": {
+        "resultType": "vector",
+        "result": [
+            {
+                "metric": {
+                    "alertname": "CertificateEndpointProbeFailed",
+                    "alertstate": "firing",
+                    "category": "monitoring-health",
+                    "certificate_id": "CERT-004",
+                    "environment": "lab",
+                    "instance": "https://consul.cert.test/",
+                    "job": "tls-endpoints",
+                    "monitoring": "endpoint",
+                    "owner": "Infrastructure team",
+                    "renewal_method": "vault-pki",
+                    "service": "Consul TLS",
+                    "severity": "high"
+                },
+                "value": [
+                    1796926403.023,
+                    "1"
+                ]
+            },
+            {
+                "metric": {
+                    "alertname": "CertificateEndpointProbeFailed",
+                    "alertstate": "firing",
+                    "category": "monitoring-health",
+                    "certificate_id": "CERT-001",
+                    "environment": "lab",
+                    "instance": "https://public.cert.test/",
+                    "job": "tls-endpoints",
+                    "monitoring": "endpoint",
+                    "owner": "Web infrastructure team",
+                    "renewal_method": "certbot",
+                    "service": "Public domain",
+                    "severity": "high"
+                },
+                "value": [
+                    1796926403.023,
+                    "1"
+                ]
+            },
+            {
+                "metric": {
+                    "alertname": "CertificateEndpointProbeFailed",
+                    "alertstate": "firing",
+                    "category": "monitoring-health",
+                    "certificate_id": "CERT-002",
+                    "environment": "lab",
+                    "instance": "https://s3.cert.test/",
+                    "job": "tls-endpoints",
+                    "monitoring": "endpoint",
+                    "owner": "Storage team",
+                    "renewal_method": "manual",
+                    "service": "S3 storage",
+                    "severity": "high"
+                },
+                "value": [
+                    1796926403.023,
+                    "1"
+                ]
+            },
+            {
+                "metric": {
+                    "alertname": "CertificateEndpointProbeFailed",
+                    "alertstate": "firing",
+                    "category": "monitoring-health",
+                    "certificate_id": "CERT-003",
+                    "environment": "lab",
+                    "instance": "https://vault.cert.test/",
+                    "job": "tls-endpoints",
+                    "monitoring": "endpoint",
+                    "owner": "Security team",
+                    "renewal_method": "manual",
+                    "service": "Vault TLS",
+                    "severity": "high"
+                },
+                "value": [
+                    1796926403.023,
+                    "1"
+                ]
+            },
+            {
+                "metric": {
+                    "alertname": "CertificateEndpointProbeFailed",
+                    "alertstate": "firing",
+                    "category": "monitoring-health",
+                    "certificate_id": "CERT-005",
+                    "environment": "lab",
+                    "instance": "https://nomad.cert.test/",
+                    "job": "tls-endpoints",
+                    "monitoring": "endpoint",
+                    "owner": "Infrastructure team",
+                    "renewal_method": "vault-pki",
+                    "service": "Nomad TLS",
+                    "severity": "high"
+                },
+                "value": [
+                    1796926403.023,
+                    "1"
+                ]
+            }
+        ]
+    }
+}
