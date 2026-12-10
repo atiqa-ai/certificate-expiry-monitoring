@@ -28,3 +28,66 @@ groups:
     annotations:
       summary: '{{ $labels.service }} certificate: critical'
       description: '{{ $labels.certificate_id }} has {{ printf "%.3f" $value }} days remaining. Owner: {{ $labels.owner }}. Renewal: {{ $labels.renewal_method }}. Source: {{ $labels.monitoring }}. See docs/RUNBOOK.md.'
+
+- name: certificate-monitoring-health
+  interval: 15s
+  rules:
+  - alert: CertificateEndpointProbeFailed
+    expr: probe_success{job="tls-endpoints"} == 0
+    for: 3m
+    labels:
+      severity: high
+      category: monitoring-health
+    annotations:
+      summary: 'TLS endpoint probe failed: {{ $labels.instance }}'
+      description: 'TLS probing has failed continuously for 3 minutes. Certificate: {{ $labels.certificate_id }}. Service: {{ $labels.service }}. Owner: {{ $labels.owner }}. Check endpoint connectivity, TLS validation and docs/RUNBOOK.md.'
+
+  - alert: CertificateExporterScrapeFailed
+    expr: up{job=~"tls-endpoints|x509-files"} == 0
+    for: 2m
+    labels:
+      severity: high
+      category: monitoring-health
+    annotations:
+      summary: 'Certificate monitoring scrape failed: {{ $labels.job }}'
+      description: 'Prometheus cannot scrape {{ $labels.instance }} in job {{ $labels.job }} for 2 minutes. Certificate monitoring coverage may be unavailable. See docs/RUNBOOK.md.'
+
+  - alert: CertificateFileReadError
+    expr: increase(x509_source_errors_total{job="x509-files",source_kind="file"}[5m]) > 0
+    labels:
+      severity: high
+      category: monitoring-health
+    annotations:
+      summary: 'Certificate file source error: {{ $labels.source_name }}'
+      description: 'X.509 exporter detected a new certificate source error within the last 5 minutes. Reason: {{ $labels.reason }}. Check configured certificate paths, permissions and file validity. See docs/RUNBOOK.md.'
+
+  - alert: CertificateMetricMissing
+    expr: |
+      (
+        (up{job="tls-endpoints",certificate_id!=""} == 1)
+        unless on(certificate_id)
+        (
+          probe_ssl_earliest_cert_expiry{job="tls-endpoints"}
+          or
+          (probe_success{job="tls-endpoints"} == 0)
+        )
+      )
+      or
+      (
+        (
+          absent(x509_cert_not_after{job="x509-files",certificate_id="CERT-006"})
+          or
+          absent(x509_cert_not_after{job="x509-files",certificate_id="CERT-007"})
+          or
+          absent(x509_cert_not_after{job="x509-files",certificate_id="CERT-008"})
+        )
+        and on()
+        (up{job="x509-files"} == 1)
+      )
+    for: 3m
+    labels:
+      severity: high
+      category: monitoring-health
+    annotations:
+      summary: 'Certificate expiry metric missing: {{ $labels.certificate_id }}'
+      description: 'Expected expiry metric for {{ $labels.certificate_id }} is missing while its scrape target is reachable. Job: {{ $labels.job }}. Check certificate coverage and docs/RUNBOOK.md.'
