@@ -1,0 +1,7 @@
+CONTAINER ID   NAME                                           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+8981810b2f52   certificate-expiry-monitoring-grafana-1        0.60%     100.8MiB / 1.963GiB   5.02%     23.2MB / 28.5MB   1.39GB / 424MB    15
+36c511515a96   certificate-expiry-monitoring-alertmanager-1   0.72%     22.25MiB / 1.963GiB   1.11%     147kB / 430kB     274MB / 36.1MB    8
+712ec903e005   certificate-expiry-monitoring-tls-lab-1        0.00%     3.961MiB / 1.963GiB   0.20%     2.41MB / 3.96MB   30.1MB / 8.44MB   3
+7e2336d06617   certificate-expiry-monitoring-prometheus-1     0.43%     35.34MiB / 1.963GiB   1.76%     2.18MB / 13MB     486MB / 103MB     8
+50882a580548   certificate-expiry-monitoring-x509-1           0.00%     9.629MiB / 1.963GiB   0.48%     154kB / 436kB     191MB / 30.1MB    8
+078e86b7d0ab   certificate-expiry-monitoring-blackbox-1       0.02%     17.66MiB / 1.963GiB   0.88%     4.54MB / 3.92MB   103MB / 15MB      8

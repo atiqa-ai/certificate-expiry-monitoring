@@ -1,0 +1,33 @@
+ Container certificate-expiry-monitoring-prometheus-run-c0e5c0e8f36d Creating
+ Container certificate-expiry-monitoring-prometheus-run-c0e5c0e8f36d Created
+Checking /etc/prometheus/prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/rules/certificate-expiry.yml
+  SUCCESS: 8 rules found
+
+ Container certificate-expiry-monitoring-prometheus-run-1f3e301be62a Creating
+ Container certificate-expiry-monitoring-prometheus-run-1f3e301be62a Created
+Checking /etc/prometheus/rules/certificate-expiry.yml
+  SUCCESS: 8 rules found
+
+ Container certificate-expiry-monitoring-prometheus-run-216486c782a0 Creating
+ Container certificate-expiry-monitoring-prometheus-run-216486c782a0 Created
+  SUCCESS
+
+ Container certificate-expiry-monitoring-prometheus-run-11ec6c5e8db9 Creating
+ Container certificate-expiry-monitoring-prometheus-run-11ec6c5e8db9 Created
+  SUCCESS
+
+ Container certificate-expiry-monitoring-alertmanager-run-0d3d75c448f8 Creating
+ Container certificate-expiry-monitoring-alertmanager-run-0d3d75c448f8 Created
+Checking '/etc/alertmanager/alertmanager.yml'  SUCCESS
+Found:
+ - global config
+ - route
+ - 0 inhibit rules
+ - 1 receivers
+ - 0 templates
+
+Configuration checks and rule tests passed.

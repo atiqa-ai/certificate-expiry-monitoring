@@ -1,0 +1,27 @@
+2026-12-10T18:15:57.255485+00:00
+Failed Blackbox scrapes: ['CERT-001', 'CERT-002', 'CERT-003', 'CERT-004', 'CERT-005']
+Firing scrape alerts: []
+X509 healthy: True
+Endpoint probe alerts: 0
+
+2026-12-10T18:16:12.275837+00:00
+Failed Blackbox scrapes: ['CERT-001', 'CERT-002', 'CERT-003', 'CERT-004', 'CERT-005']
+Firing scrape alerts: []
+X509 healthy: True
+Endpoint probe alerts: 0
+
+2026-12-10T18:16:27.295600+00:00
+Failed Blackbox scrapes: ['CERT-001', 'CERT-002', 'CERT-003', 'CERT-004', 'CERT-005']
+Firing scrape alerts: ['CERT-001', 'CERT-003', 'CERT-004', 'CERT-005']
+X509 healthy: True
+Endpoint probe alerts: 0
+
+2026-12-10T18:16:42.318055+00:00
+Failed Blackbox scrapes: ['CERT-001', 'CERT-002', 'CERT-003', 'CERT-004', 'CERT-005']
+Firing scrape alerts: ['CERT-001', 'CERT-002', 'CERT-003', 'CERT-004', 'CERT-005']
+X509 healthy: True
+Endpoint probe alerts: 0
+
+PASS: All five Blackbox scrape failure alerts firing.
+PASS: X509 monitoring remains operational.
+PASS: No incorrect endpoint probe failure alerts.

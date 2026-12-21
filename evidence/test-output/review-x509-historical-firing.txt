@@ -1,0 +1,22 @@
+{
+    "status": "success",
+    "data": {
+        "resultType": "vector",
+        "result": [
+            {
+                "metric": {
+                    "alertname": "CertificateExporterScrapeFailed",
+                    "alertstate": "firing",
+                    "category": "monitoring-health",
+                    "instance": "x509:9793",
+                    "job": "x509-files",
+                    "severity": "high"
+                },
+                "value": [
+                    1796928143.668,
+                    "1"
+                ]
+            }
+        ]
+    }
+}

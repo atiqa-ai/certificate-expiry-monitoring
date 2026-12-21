@@ -1,0 +1,7 @@
+NAME                                      IMAGE                                          COMMAND                  SERVICE        CREATED          STATUS          PORTS
+certificate-expiry-clean-alertmanager-1   prom/alertmanager:v0.33.0                      "/bin/alertmanager -…"   alertmanager   41 seconds ago   Up 38 seconds   127.0.0.1:29093->9093/tcp
+certificate-expiry-clean-blackbox-1       quay.io/prometheus/blackbox-exporter:v0.30.0   "/bin/blackbox_expor…"   blackbox       41 seconds ago   Up 38 seconds   127.0.0.1:29115->9115/tcp
+certificate-expiry-clean-grafana-1        grafana/grafana:12.4.3                         "/run.sh"                grafana        40 seconds ago   Up 39 seconds   127.0.0.1:23000->3000/tcp
+certificate-expiry-clean-prometheus-1     prom/prometheus:v3.13.5                        "/bin/prometheus --c…"   prometheus     40 seconds ago   Up 37 seconds   127.0.0.1:29090->9090/tcp
+certificate-expiry-clean-tls-lab-1        nginx:1.28-alpine                              "/docker-entrypoint.…"   tls-lab        40 seconds ago   Up 36 seconds   80/tcp
+certificate-expiry-clean-x509-1           quay.io/enix/x509-certificate-exporter:4.2.4   "/x509-certificate-e…"   x509           41 seconds ago   Up 39 seconds   127.0.0.1:29793->9793/tcp

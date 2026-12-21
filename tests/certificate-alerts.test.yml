@@ -1,0 +1,398 @@
+rule_files:
+- /etc/prometheus/rules/certificate-expiry.yml
+evaluation_interval: 15s
+tests:
+- name: endpoint 30 days
+  interval: 1m
+  input_series:
+  - series: probe_ssl_earliest_cert_expiry{certificate_id="CERT-001",service="Public domain",owner="Web infrastructure team",renewal_method="certbot",monitoring="endpoint",environment="lab"}
+    values: 2592060 2592060
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts: []
+- name: endpoint 21 days
+  interval: 1m
+  input_series:
+  - series: probe_ssl_earliest_cert_expiry{certificate_id="CERT-001",service="Public domain",owner="Web infrastructure team",renewal_method="certbot",monitoring="endpoint",environment="lab"}
+    values: 1814460 1814460
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-001
+        service: Public domain
+        owner: Web infrastructure team
+        renewal_method: certbot
+        monitoring: endpoint
+        environment: lab
+        severity: warning
+      exp_annotations:
+        summary: 'Public domain certificate: warning'
+        description: 'CERT-001 has 21.000 days remaining. Owner: Web infrastructure team. Renewal: certbot. Source: endpoint. See docs/RUNBOOK.md.'
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts: []
+- name: endpoint 20 days
+  interval: 1m
+  input_series:
+  - series: probe_ssl_earliest_cert_expiry{certificate_id="CERT-001",service="Public domain",owner="Web infrastructure team",renewal_method="certbot",monitoring="endpoint",environment="lab"}
+    values: 1728060 1728060
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-001
+        service: Public domain
+        owner: Web infrastructure team
+        renewal_method: certbot
+        monitoring: endpoint
+        environment: lab
+        severity: warning
+      exp_annotations:
+        summary: 'Public domain certificate: warning'
+        description: 'CERT-001 has 20.000 days remaining. Owner: Web infrastructure team. Renewal: certbot. Source: endpoint. See docs/RUNBOOK.md.'
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts: []
+- name: endpoint 7 days
+  interval: 1m
+  input_series:
+  - series: probe_ssl_earliest_cert_expiry{certificate_id="CERT-001",service="Public domain",owner="Web infrastructure team",renewal_method="certbot",monitoring="endpoint",environment="lab"}
+    values: 604860 604860
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-001
+        service: Public domain
+        owner: Web infrastructure team
+        renewal_method: certbot
+        monitoring: endpoint
+        environment: lab
+        severity: high
+      exp_annotations:
+        summary: 'Public domain certificate: high'
+        description: 'CERT-001 has 7.000 days remaining. Owner: Web infrastructure team. Renewal: certbot. Source: endpoint. See docs/RUNBOOK.md.'
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts: []
+- name: endpoint 6 days
+  interval: 1m
+  input_series:
+  - series: probe_ssl_earliest_cert_expiry{certificate_id="CERT-001",service="Public domain",owner="Web infrastructure team",renewal_method="certbot",monitoring="endpoint",environment="lab"}
+    values: 518460 518460
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-001
+        service: Public domain
+        owner: Web infrastructure team
+        renewal_method: certbot
+        monitoring: endpoint
+        environment: lab
+        severity: high
+      exp_annotations:
+        summary: 'Public domain certificate: high'
+        description: 'CERT-001 has 6.000 days remaining. Owner: Web infrastructure team. Renewal: certbot. Source: endpoint. See docs/RUNBOOK.md.'
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts: []
+- name: endpoint 1 days
+  interval: 1m
+  input_series:
+  - series: probe_ssl_earliest_cert_expiry{certificate_id="CERT-001",service="Public domain",owner="Web infrastructure team",renewal_method="certbot",monitoring="endpoint",environment="lab"}
+    values: 86460 86460
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-001
+        service: Public domain
+        owner: Web infrastructure team
+        renewal_method: certbot
+        monitoring: endpoint
+        environment: lab
+        severity: critical
+      exp_annotations:
+        summary: 'Public domain certificate: critical'
+        description: 'CERT-001 has 1.000 days remaining. Owner: Web infrastructure team. Renewal: certbot. Source: endpoint. See docs/RUNBOOK.md.'
+- name: endpoint 0 days
+  interval: 1m
+  input_series:
+  - series: probe_ssl_earliest_cert_expiry{certificate_id="CERT-001",service="Public domain",owner="Web infrastructure team",renewal_method="certbot",monitoring="endpoint",environment="lab"}
+    values: 60 60
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-001
+        service: Public domain
+        owner: Web infrastructure team
+        renewal_method: certbot
+        monitoring: endpoint
+        environment: lab
+        severity: critical
+      exp_annotations:
+        summary: 'Public domain certificate: critical'
+        description: 'CERT-001 has 0.000 days remaining. Owner: Web infrastructure team. Renewal: certbot. Source: endpoint. See docs/RUNBOOK.md.'
+- name: endpoint -1 days
+  interval: 1m
+  input_series:
+  - series: probe_ssl_earliest_cert_expiry{certificate_id="CERT-001",service="Public domain",owner="Web infrastructure team",renewal_method="certbot",monitoring="endpoint",environment="lab"}
+    values: -86340 -86340
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-001
+        service: Public domain
+        owner: Web infrastructure team
+        renewal_method: certbot
+        monitoring: endpoint
+        environment: lab
+        severity: critical
+      exp_annotations:
+        summary: 'Public domain certificate: critical'
+        description: 'CERT-001 has -1.000 days remaining. Owner: Web infrastructure team. Renewal: certbot. Source: endpoint. See docs/RUNBOOK.md.'
+- name: file 30 days
+  interval: 1m
+  input_series:
+  - series: x509_cert_not_after{certificate_id="CERT-006",service="Backup client certificate",owner="Storage team",renewal_method="manual",monitoring="file",environment="lab"}
+    values: 2592060 2592060
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts: []
+- name: file 21 days
+  interval: 1m
+  input_series:
+  - series: x509_cert_not_after{certificate_id="CERT-006",service="Backup client certificate",owner="Storage team",renewal_method="manual",monitoring="file",environment="lab"}
+    values: 1814460 1814460
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-006
+        service: Backup client certificate
+        owner: Storage team
+        renewal_method: manual
+        monitoring: file
+        environment: lab
+        severity: warning
+      exp_annotations:
+        summary: 'Backup client certificate certificate: warning'
+        description: 'CERT-006 has 21.000 days remaining. Owner: Storage team. Renewal: manual. Source: file. See docs/RUNBOOK.md.'
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts: []
+- name: file 20 days
+  interval: 1m
+  input_series:
+  - series: x509_cert_not_after{certificate_id="CERT-006",service="Backup client certificate",owner="Storage team",renewal_method="manual",monitoring="file",environment="lab"}
+    values: 1728060 1728060
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-006
+        service: Backup client certificate
+        owner: Storage team
+        renewal_method: manual
+        monitoring: file
+        environment: lab
+        severity: warning
+      exp_annotations:
+        summary: 'Backup client certificate certificate: warning'
+        description: 'CERT-006 has 20.000 days remaining. Owner: Storage team. Renewal: manual. Source: file. See docs/RUNBOOK.md.'
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts: []
+- name: file 7 days
+  interval: 1m
+  input_series:
+  - series: x509_cert_not_after{certificate_id="CERT-006",service="Backup client certificate",owner="Storage team",renewal_method="manual",monitoring="file",environment="lab"}
+    values: 604860 604860
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-006
+        service: Backup client certificate
+        owner: Storage team
+        renewal_method: manual
+        monitoring: file
+        environment: lab
+        severity: high
+      exp_annotations:
+        summary: 'Backup client certificate certificate: high'
+        description: 'CERT-006 has 7.000 days remaining. Owner: Storage team. Renewal: manual. Source: file. See docs/RUNBOOK.md.'
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts: []
+- name: file 6 days
+  interval: 1m
+  input_series:
+  - series: x509_cert_not_after{certificate_id="CERT-006",service="Backup client certificate",owner="Storage team",renewal_method="manual",monitoring="file",environment="lab"}
+    values: 518460 518460
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-006
+        service: Backup client certificate
+        owner: Storage team
+        renewal_method: manual
+        monitoring: file
+        environment: lab
+        severity: high
+      exp_annotations:
+        summary: 'Backup client certificate certificate: high'
+        description: 'CERT-006 has 6.000 days remaining. Owner: Storage team. Renewal: manual. Source: file. See docs/RUNBOOK.md.'
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts: []
+- name: file 1 days
+  interval: 1m
+  input_series:
+  - series: x509_cert_not_after{certificate_id="CERT-006",service="Backup client certificate",owner="Storage team",renewal_method="manual",monitoring="file",environment="lab"}
+    values: 86460 86460
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-006
+        service: Backup client certificate
+        owner: Storage team
+        renewal_method: manual
+        monitoring: file
+        environment: lab
+        severity: critical
+      exp_annotations:
+        summary: 'Backup client certificate certificate: critical'
+        description: 'CERT-006 has 1.000 days remaining. Owner: Storage team. Renewal: manual. Source: file. See docs/RUNBOOK.md.'
+- name: file 0 days
+  interval: 1m
+  input_series:
+  - series: x509_cert_not_after{certificate_id="CERT-006",service="Backup client certificate",owner="Storage team",renewal_method="manual",monitoring="file",environment="lab"}
+    values: 60 60
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-006
+        service: Backup client certificate
+        owner: Storage team
+        renewal_method: manual
+        monitoring: file
+        environment: lab
+        severity: critical
+      exp_annotations:
+        summary: 'Backup client certificate certificate: critical'
+        description: 'CERT-006 has 0.000 days remaining. Owner: Storage team. Renewal: manual. Source: file. See docs/RUNBOOK.md.'
+- name: file -1 days
+  interval: 1m
+  input_series:
+  - series: x509_cert_not_after{certificate_id="CERT-006",service="Backup client certificate",owner="Storage team",renewal_method="manual",monitoring="file",environment="lab"}
+    values: -86340 -86340
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateExpiringIn21Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn7Days
+    exp_alerts: []
+  - eval_time: 1m
+    alertname: CertificateExpiringIn1Day
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-006
+        service: Backup client certificate
+        owner: Storage team
+        renewal_method: manual
+        monitoring: file
+        environment: lab
+        severity: critical
+      exp_annotations:
+        summary: 'Backup client certificate certificate: critical'
+        description: 'CERT-006 has -1.000 days remaining. Owner: Storage team. Renewal: manual. Source: file. See docs/RUNBOOK.md.'

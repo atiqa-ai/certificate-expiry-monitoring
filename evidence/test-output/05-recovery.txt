@@ -1,0 +1,24 @@
+Generated endpoint public: 30 days
+Generated endpoint consul: 30 days
+Generated endpoint nomad: 30 days
+Generated self-signed file backup-client: 30 days (private key discarded)
+Generated self-signed file nomad-client: 30 days (private key discarded)
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+2026/12/09 16:59:55 [notice] 28#28: signal process started
+Updated runtime/inventory-status.csv (local certificate metadata only).
+Waiting for lab convergence: Wrong expiry timestamp for CERT-001
+Waiting for lab convergence: Wrong expiry timestamp for CERT-001
+Waiting for lab convergence: Stale days metric: CERT-001
+Waiting for lab convergence: Stale days metric: CERT-001
+Waiting for lab convergence: Stale days metric: CERT-001
+PASS: 6 scrape targets, 5 successful TLS probes, 8 inventory IDs, expiry timestamps, Prometheus rules, Alertmanager state and Grafana health.
+CERT-001 | Public domain | 29.9997 days | healthy
+CERT-002 | S3 storage | 28.9805 days | healthy
+CERT-003 | Vault TLS | 28.9805 days | healthy
+CERT-004 | Consul TLS | 29.9997 days | healthy
+CERT-005 | Nomad TLS | 29.9997 days | healthy
+CERT-006 | Backup client certificate | 29.9997 days | healthy
+CERT-007 | Internal CA certificate | 363.9805 days | healthy
+CERT-008 | Nomad client certificate | 29.9997 days | healthy
+Mattermost message delivery and Grafana panel rendering require manual evidence.

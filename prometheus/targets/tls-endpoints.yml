@@ -1,0 +1,45 @@
+- targets:
+  - https://public.cert.test/
+  labels:
+    certificate_id: CERT-001
+    service: Public domain
+    owner: Web infrastructure team
+    renewal_method: certbot
+    monitoring: endpoint
+    environment: lab
+- targets:
+  - https://s3.cert.test/
+  labels:
+    certificate_id: CERT-002
+    service: S3 storage
+    owner: Storage team
+    renewal_method: manual
+    monitoring: endpoint
+    environment: lab
+- targets:
+  - https://vault.cert.test/
+  labels:
+    certificate_id: CERT-003
+    service: Vault TLS
+    owner: Security team
+    renewal_method: manual
+    monitoring: endpoint
+    environment: lab
+- targets:
+  - https://consul.cert.test/
+  labels:
+    certificate_id: CERT-004
+    service: Consul TLS
+    owner: Infrastructure team
+    renewal_method: vault-pki
+    monitoring: endpoint
+    environment: lab
+- targets:
+  - https://nomad.cert.test/
+  labels:
+    certificate_id: CERT-005
+    service: Nomad TLS
+    owner: Infrastructure team
+    renewal_method: vault-pki
+    monitoring: endpoint
+    environment: lab

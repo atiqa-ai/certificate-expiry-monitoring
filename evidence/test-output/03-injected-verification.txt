@@ -1,0 +1,10 @@
+PASS: 6 scrape targets, 5 successful TLS probes, 8 inventory IDs, expiry timestamps, Prometheus rules, Alertmanager state and Grafana health.
+CERT-001 | Public domain | 19.9861 days | CertificateExpiringIn21Days
+CERT-002 | S3 storage | 29.8788 days | healthy
+CERT-003 | Vault TLS | 29.8788 days | healthy
+CERT-004 | Consul TLS | 5.9861 days | CertificateExpiringIn7Days
+CERT-005 | Nomad TLS | 0.9861 days | CertificateExpiringIn1Day
+CERT-006 | Backup client certificate | 19.9861 days | CertificateExpiringIn21Days
+CERT-007 | Internal CA certificate | 364.8788 days | healthy
+CERT-008 | Nomad client certificate | 5.9861 days | CertificateExpiringIn7Days
+Mattermost message delivery and Grafana panel rendering require manual evidence.

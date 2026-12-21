@@ -1,0 +1,7 @@
+NAME                                           IMAGE                                          COMMAND                  SERVICE        CREATED      STATUS             PORTS
+certificate-expiry-monitoring-alertmanager-1   prom/alertmanager:v0.33.0                      "/bin/alertmanager -…"   alertmanager   2 days ago   Up 3 hours         127.0.0.1:19093->9093/tcp
+certificate-expiry-monitoring-blackbox-1       quay.io/prometheus/blackbox-exporter:v0.30.0   "/bin/blackbox_expor…"   blackbox       2 days ago   Up About an hour   127.0.0.1:19115->9115/tcp
+certificate-expiry-monitoring-grafana-1        grafana/grafana:12.4.3                         "/run.sh"                grafana        2 days ago   Up 2 hours         127.0.0.1:13000->3000/tcp
+certificate-expiry-monitoring-prometheus-1     prom/prometheus:v3.13.5                        "/bin/prometheus --c…"   prometheus     2 days ago   Up 2 hours         127.0.0.1:19090->9090/tcp
+certificate-expiry-monitoring-tls-lab-1        nginx:1.28-alpine                              "/docker-entrypoint.…"   tls-lab        2 days ago   Up About an hour   80/tcp
+certificate-expiry-monitoring-x509-1           quay.io/enix/x509-certificate-exporter:4.2.4   "/x509-certificate-e…"   x509           2 days ago   Up 55 minutes      127.0.0.1:19793->9793/tcp

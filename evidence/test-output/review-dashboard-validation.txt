@@ -1,0 +1,15 @@
+PASS: -1 days -> red
+PASS: 0 days -> red
+PASS: 1 days -> red
+PASS: 1.0000000000000002 days -> orange
+PASS: 7 days -> orange
+PASS: 7.0000000000000009 days -> yellow
+PASS: 21 days -> yellow
+PASS: 21.000000000000004 days -> green
+PASS: 30 days -> green
+PASS: Panel 1 - Certificates by days left
+PASS: Panel 2 - Probe and scrape status
+PASS: Panel 3 - Active alerts
+PASS: Dashboard UID preserved.
+PASS: All nine threshold checks.
+PASS: Dashboard structure and queries validated.

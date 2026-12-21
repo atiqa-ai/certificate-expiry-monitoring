@@ -1,0 +1,124 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  scrape_timeout: 10s
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets:
+      - alertmanager:9093
+rule_files:
+- /etc/prometheus/rules/certificate-expiry.yml
+scrape_configs:
+- job_name: tls-endpoints
+  metrics_path: /probe
+  params:
+    module:
+    - lab_https
+  file_sd_configs:
+  - files:
+    - /etc/prometheus/targets/tls-endpoints.yml
+  relabel_configs:
+  - source_labels:
+    - __address__
+    target_label: __param_target
+  - source_labels:
+    - __param_target
+    target_label: instance
+  - target_label: __address__
+    replacement: blackbox:9115
+- job_name: x509-files
+  static_configs:
+  - targets:
+    - x509:9793
+  metric_relabel_configs:
+  - source_labels:
+    - filepath
+    regex: /certs/backup-client\.pem
+    target_label: certificate_id
+    replacement: CERT-006
+  - source_labels:
+    - filepath
+    regex: /certs/backup-client\.pem
+    target_label: service
+    replacement: Backup client certificate
+  - source_labels:
+    - filepath
+    regex: /certs/backup-client\.pem
+    target_label: owner
+    replacement: Storage team
+  - source_labels:
+    - filepath
+    regex: /certs/backup-client\.pem
+    target_label: renewal_method
+    replacement: manual
+  - source_labels:
+    - filepath
+    regex: /certs/backup-client\.pem
+    target_label: monitoring
+    replacement: file
+  - source_labels:
+    - filepath
+    regex: /certs/backup-client\.pem
+    target_label: environment
+    replacement: lab
+  - source_labels:
+    - filepath
+    regex: /certs/lab-ca\.pem
+    target_label: certificate_id
+    replacement: CERT-007
+  - source_labels:
+    - filepath
+    regex: /certs/lab-ca\.pem
+    target_label: service
+    replacement: Internal CA certificate
+  - source_labels:
+    - filepath
+    regex: /certs/lab-ca\.pem
+    target_label: owner
+    replacement: Security team
+  - source_labels:
+    - filepath
+    regex: /certs/lab-ca\.pem
+    target_label: renewal_method
+    replacement: manual
+  - source_labels:
+    - filepath
+    regex: /certs/lab-ca\.pem
+    target_label: monitoring
+    replacement: file
+  - source_labels:
+    - filepath
+    regex: /certs/lab-ca\.pem
+    target_label: environment
+    replacement: lab
+  - source_labels:
+    - filepath
+    regex: /certs/nomad-client\.pem
+    target_label: certificate_id
+    replacement: CERT-008
+  - source_labels:
+    - filepath
+    regex: /certs/nomad-client\.pem
+    target_label: service
+    replacement: Nomad client certificate
+  - source_labels:
+    - filepath
+    regex: /certs/nomad-client\.pem
+    target_label: owner
+    replacement: Infrastructure team
+  - source_labels:
+    - filepath
+    regex: /certs/nomad-client\.pem
+    target_label: renewal_method
+    replacement: vault-pki
+  - source_labels:
+    - filepath
+    regex: /certs/nomad-client\.pem
+    target_label: monitoring
+    replacement: file
+  - source_labels:
+    - filepath
+    regex: /certs/nomad-client\.pem
+    target_label: environment
+    replacement: lab

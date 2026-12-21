@@ -1,0 +1,386 @@
+# Monitoring health rule tests for mentor review (separate from the original expiry suite).
+rule_files:
+- /etc/prometheus/rules/certificate-expiry.yml
+evaluation_interval: 15s
+tests:
+- name: Healthy monitoring emits no health alerts
+  interval: 1m
+  input_series:
+  - series: up{certificate_id="CERT-001",environment="lab",instance="https://public.cert.test/",job="tls-endpoints",monitoring="endpoint",owner="Web
+      infrastructure team",renewal_method="certbot",service="Public domain"}
+    values: 1+0x7
+  - series: probe_success{certificate_id="CERT-001",environment="lab",instance="https://public.cert.test/",job="tls-endpoints",monitoring="endpoint",owner="Web
+      infrastructure team",renewal_method="certbot",service="Public domain"}
+    values: 1+0x7
+  - series: probe_ssl_earliest_cert_expiry{certificate_id="CERT-001",environment="lab",instance="https://public.cert.test/",job="tls-endpoints",monitoring="endpoint",owner="Web
+      infrastructure team",renewal_method="certbot",service="Public domain"}
+    values: 2592000+0x7
+  - series: up{instance="x509:9793",job="x509-files"}
+    values: 1+0x7
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-006"}
+    values: 2592000+0x7
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-007"}
+    values: 2592000+0x7
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-008"}
+    values: 2592000+0x7
+  - series: x509_source_errors_total{instance="x509:9793",job="x509-files",source_kind="file",source_name="lab-certificate-files",reason="not_found"}
+    values: 0+0x7
+  alert_rule_test:
+  - eval_time: 4m
+    alertname: CertificateEndpointProbeFailed
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: CertificateExporterScrapeFailed
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: CertificateFileReadError
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: CertificateMetricMissing
+    exp_alerts: []
+- name: TLS probe persistence boundary and recovery
+  interval: 1m
+  input_series:
+  - series: probe_success{certificate_id="CERT-001",environment="lab",instance="https://public.cert.test/",job="tls-endpoints",monitoring="endpoint",owner="Web
+      infrastructure team",renewal_method="certbot",service="Public domain"}
+    values: 0 0 0 0 1
+  - series: up{certificate_id="CERT-001",environment="lab",instance="https://public.cert.test/",job="tls-endpoints",monitoring="endpoint",owner="Web
+      infrastructure team",renewal_method="certbot",service="Public domain"}
+    values: 1+0x4
+  alert_rule_test:
+  - eval_time: 2m45s
+    alertname: CertificateEndpointProbeFailed
+    exp_alerts: []
+  - eval_time: 3m
+    alertname: CertificateEndpointProbeFailed
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-001
+        environment: lab
+        instance: https://public.cert.test/
+        job: tls-endpoints
+        monitoring: endpoint
+        owner: Web infrastructure team
+        renewal_method: certbot
+        service: Public domain
+        severity: high
+        category: monitoring-health
+      exp_annotations:
+        summary: 'TLS endpoint probe failed: https://public.cert.test/'
+        description: 'TLS probing has failed continuously for 3 minutes. Certificate: CERT-001. Service: Public domain. Owner:
+          Web infrastructure team. Check endpoint connectivity, TLS validation and docs/RUNBOOK.md.'
+  - eval_time: 3m
+    alertname: CertificateMetricMissing
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: CertificateEndpointProbeFailed
+    exp_alerts: []
+- name: Transient TLS probe failure does not fire
+  interval: 1m
+  input_series:
+  - series: probe_success{certificate_id="CERT-001",environment="lab",instance="https://public.cert.test/",job="tls-endpoints",monitoring="endpoint",owner="Web
+      infrastructure team",renewal_method="certbot",service="Public domain"}
+    values: 0 0 1 1 1
+  - series: up{certificate_id="CERT-001",environment="lab",instance="https://public.cert.test/",job="tls-endpoints",monitoring="endpoint",owner="Web
+      infrastructure team",renewal_method="certbot",service="Public domain"}
+    values: 1+0x4
+  - series: probe_ssl_earliest_cert_expiry{certificate_id="CERT-001",environment="lab",instance="https://public.cert.test/",job="tls-endpoints",monitoring="endpoint",owner="Web
+      infrastructure team",renewal_method="certbot",service="Public domain"}
+    values: 2592000+0x4
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateEndpointProbeFailed
+    exp_alerts: []
+  - eval_time: 3m
+    alertname: CertificateEndpointProbeFailed
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: CertificateEndpointProbeFailed
+    exp_alerts: []
+- name: Blackbox and X509 scrape persistence and recovery
+  interval: 1m
+  input_series:
+  - series: up{certificate_id="CERT-001",environment="lab",instance="https://public.cert.test/",job="tls-endpoints",monitoring="endpoint",owner="Web
+      infrastructure team",renewal_method="certbot",service="Public domain"}
+    values: 0 0 0 1
+  - series: up{instance="x509:9793",job="x509-files"}
+    values: 0 0 0 1
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-006"}
+    values: 2592000+0x3
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-007"}
+    values: 2592000+0x3
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-008"}
+    values: 2592000+0x3
+  - series: probe_ssl_earliest_cert_expiry{certificate_id="CERT-001",environment="lab",instance="https://public.cert.test/",job="tls-endpoints",monitoring="endpoint",owner="Web
+      infrastructure team",renewal_method="certbot",service="Public domain"}
+    values: 2592000+0x3
+  alert_rule_test:
+  - eval_time: 1m45s
+    alertname: CertificateExporterScrapeFailed
+    exp_alerts: []
+  - eval_time: 2m
+    alertname: CertificateExporterScrapeFailed
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-001
+        environment: lab
+        instance: https://public.cert.test/
+        job: tls-endpoints
+        monitoring: endpoint
+        owner: Web infrastructure team
+        renewal_method: certbot
+        service: Public domain
+        severity: high
+        category: monitoring-health
+      exp_annotations:
+        summary: 'Certificate monitoring scrape failed: tls-endpoints'
+        description: Prometheus cannot scrape https://public.cert.test/ in job tls-endpoints for 2 minutes. Certificate monitoring
+          coverage may be unavailable. See docs/RUNBOOK.md.
+    - exp_labels:
+        instance: x509:9793
+        job: x509-files
+        severity: high
+        category: monitoring-health
+      exp_annotations:
+        summary: 'Certificate monitoring scrape failed: x509-files'
+        description: Prometheus cannot scrape x509:9793 in job x509-files for 2 minutes. Certificate monitoring coverage may
+          be unavailable. See docs/RUNBOOK.md.
+  - eval_time: 2m
+    alertname: CertificateMetricMissing
+    exp_alerts: []
+  - eval_time: 3m
+    alertname: CertificateExporterScrapeFailed
+    exp_alerts: []
+- name: File error reasons and historical counter expiry
+  interval: 1m
+  input_series:
+  - series: x509_source_errors_total{instance="x509:9793",job="x509-files",source_kind="file",source_name="lab-certificate-files",reason="not_found"}
+    values: 0 1 1 1 1 1 1 1
+  - series: x509_source_errors_total{instance="x509:9793",job="x509-files",source_kind="file",source_name="lab-certificate-files",reason="permission_denied"}
+    values: 0 1 1 1 1 1 1 1
+  - series: x509_source_errors_total{instance="x509:9793",job="x509-files",source_kind="file",source_name="lab-certificate-files",reason="bad_pem"}
+    values: 0 1 1 1 1 1 1 1
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateFileReadError
+    exp_alerts:
+    - exp_labels:
+        instance: x509:9793
+        job: x509-files
+        source_kind: file
+        source_name: lab-certificate-files
+        reason: not_found
+        severity: high
+        category: monitoring-health
+      exp_annotations:
+        summary: 'Certificate file source error: lab-certificate-files'
+        description: 'X.509 exporter detected a new certificate source error within the last 5 minutes. Reason: not_found.
+          Check configured certificate paths, permissions and file validity. See docs/RUNBOOK.md.'
+    - exp_labels:
+        instance: x509:9793
+        job: x509-files
+        source_kind: file
+        source_name: lab-certificate-files
+        reason: permission_denied
+        severity: high
+        category: monitoring-health
+      exp_annotations:
+        summary: 'Certificate file source error: lab-certificate-files'
+        description: 'X.509 exporter detected a new certificate source error within the last 5 minutes. Reason: permission_denied.
+          Check configured certificate paths, permissions and file validity. See docs/RUNBOOK.md.'
+    - exp_labels:
+        instance: x509:9793
+        job: x509-files
+        source_kind: file
+        source_name: lab-certificate-files
+        reason: bad_pem
+        severity: high
+        category: monitoring-health
+      exp_annotations:
+        summary: 'Certificate file source error: lab-certificate-files'
+        description: 'X.509 exporter detected a new certificate source error within the last 5 minutes. Reason: bad_pem. Check
+          configured certificate paths, permissions and file validity. See docs/RUNBOOK.md.'
+  - eval_time: 6m
+    alertname: CertificateFileReadError
+    exp_alerts: []
+- name: Historical nonzero counter and reset without new error
+  interval: 1m
+  input_series:
+  - series: x509_source_errors_total{instance="x509:9793",job="x509-files",source_kind="file",source_name="lab-certificate-files",reason="read_failed"}
+    values: 7 7 0 0 1 1
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: CertificateFileReadError
+    exp_alerts: []
+  - eval_time: 3m
+    alertname: CertificateFileReadError
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: CertificateFileReadError
+    exp_alerts:
+    - exp_labels:
+        instance: x509:9793
+        job: x509-files
+        source_kind: file
+        source_name: lab-certificate-files
+        reason: read_failed
+        severity: high
+        category: monitoring-health
+      exp_annotations:
+        summary: 'Certificate file source error: lab-certificate-files'
+        description: 'X.509 exporter detected a new certificate source error within the last 5 minutes. Reason: read_failed.
+          Check configured certificate paths, permissions and file validity. See docs/RUNBOOK.md.'
+- name: CERT-006 file expiry metric disappears and returns
+  interval: 1m
+  input_series:
+  - series: up{instance="x509:9793",job="x509-files"}
+    values: 1+0x5
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-006"}
+    values: 2592000 stale _ _ _ 2592000
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-007"}
+    values: 2592000+0x5
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-008"}
+    values: 2592000+0x5
+  alert_rule_test:
+  - eval_time: 3m45s
+    alertname: CertificateMetricMissing
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: CertificateMetricMissing
+    exp_alerts:
+    - exp_labels:
+        job: x509-files
+        certificate_id: CERT-006
+        severity: high
+        category: monitoring-health
+      exp_annotations:
+        summary: 'Certificate expiry metric missing: CERT-006'
+        description: 'Expected expiry metric for CERT-006 is missing while its scrape target is reachable. Job: x509-files.
+          Check certificate coverage and docs/RUNBOOK.md.'
+  - eval_time: 5m
+    alertname: CertificateMetricMissing
+    exp_alerts: []
+- name: CERT-007 file expiry metric disappears and returns
+  interval: 1m
+  input_series:
+  - series: up{instance="x509:9793",job="x509-files"}
+    values: 1+0x5
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-006"}
+    values: 2592000+0x5
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-007"}
+    values: 2592000 stale _ _ _ 2592000
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-008"}
+    values: 2592000+0x5
+  alert_rule_test:
+  - eval_time: 3m45s
+    alertname: CertificateMetricMissing
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: CertificateMetricMissing
+    exp_alerts:
+    - exp_labels:
+        job: x509-files
+        certificate_id: CERT-007
+        severity: high
+        category: monitoring-health
+      exp_annotations:
+        summary: 'Certificate expiry metric missing: CERT-007'
+        description: 'Expected expiry metric for CERT-007 is missing while its scrape target is reachable. Job: x509-files.
+          Check certificate coverage and docs/RUNBOOK.md.'
+  - eval_time: 5m
+    alertname: CertificateMetricMissing
+    exp_alerts: []
+- name: CERT-008 file expiry metric disappears and returns
+  interval: 1m
+  input_series:
+  - series: up{instance="x509:9793",job="x509-files"}
+    values: 1+0x5
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-006"}
+    values: 2592000+0x5
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-007"}
+    values: 2592000+0x5
+  - series: x509_cert_not_after{job="x509-files",certificate_id="CERT-008"}
+    values: 2592000 stale _ _ _ 2592000
+  alert_rule_test:
+  - eval_time: 3m45s
+    alertname: CertificateMetricMissing
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: CertificateMetricMissing
+    exp_alerts:
+    - exp_labels:
+        job: x509-files
+        certificate_id: CERT-008
+        severity: high
+        category: monitoring-health
+      exp_annotations:
+        summary: 'Certificate expiry metric missing: CERT-008'
+        description: 'Expected expiry metric for CERT-008 is missing while its scrape target is reachable. Job: x509-files.
+          Check certificate coverage and docs/RUNBOOK.md.'
+  - eval_time: 5m
+    alertname: CertificateMetricMissing
+    exp_alerts: []
+- name: Reachable endpoint missing expiry metric and recovery
+  interval: 1m
+  input_series:
+  - series: up{certificate_id="CERT-001",environment="lab",instance="https://public.cert.test/",job="tls-endpoints",monitoring="endpoint",owner="Web
+      infrastructure team",renewal_method="certbot",service="Public domain"}
+    values: 1+0x5
+  - series: probe_success{certificate_id="CERT-001",environment="lab",instance="https://public.cert.test/",job="tls-endpoints",monitoring="endpoint",owner="Web
+      infrastructure team",renewal_method="certbot",service="Public domain"}
+    values: 1+0x5
+  - series: probe_ssl_earliest_cert_expiry{certificate_id="CERT-001",environment="lab",instance="https://public.cert.test/",job="tls-endpoints",monitoring="endpoint",owner="Web
+      infrastructure team",renewal_method="certbot",service="Public domain"}
+    values: 2592000 stale _ _ _ 2592000
+  alert_rule_test:
+  - eval_time: 3m45s
+    alertname: CertificateMetricMissing
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: CertificateMetricMissing
+    exp_alerts:
+    - exp_labels:
+        certificate_id: CERT-001
+        environment: lab
+        instance: https://public.cert.test/
+        job: tls-endpoints
+        monitoring: endpoint
+        owner: Web infrastructure team
+        renewal_method: certbot
+        service: Public domain
+        severity: high
+        category: monitoring-health
+      exp_annotations:
+        summary: 'Certificate expiry metric missing: CERT-001'
+        description: 'Expected expiry metric for CERT-001 is missing while its scrape target is reachable. Job: tls-endpoints.
+          Check certificate coverage and docs/RUNBOOK.md.'
+  - eval_time: 5m
+    alertname: CertificateMetricMissing
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: CertificateEndpointProbeFailed
+    exp_alerts: []
+  - eval_time: 4m
+    alertname: CertificateExporterScrapeFailed
+    exp_alerts: []
+- name: Unavailable X509 scrape does not duplicate missing-file alerts
+  interval: 1m
+  input_series:
+  - series: up{instance="x509:9793",job="x509-files"}
+    values: 0+0x4
+  alert_rule_test:
+  - eval_time: 3m
+    alertname: CertificateExporterScrapeFailed
+    exp_alerts:
+    - exp_labels:
+        instance: x509:9793
+        job: x509-files
+        severity: high
+        category: monitoring-health
+      exp_annotations:
+        summary: 'Certificate monitoring scrape failed: x509-files'
+        description: Prometheus cannot scrape x509:9793 in job x509-files for 2 minutes. Certificate monitoring coverage may
+          be unavailable. See docs/RUNBOOK.md.
+  - eval_time: 4m
+    alertname: CertificateMetricMissing
+    exp_alerts: []

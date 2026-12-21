@@ -1,0 +1,9 @@
+certificate_id,service,environment,certificate_type,endpoint,certificate_path,issuer,expiration_utc,owner,renewal_method,monitoring,runbook_reference,serial
+CERT-001,Public domain,lab,server,https://public.cert.test/,,CN = Certificate Monitoring Lab Root CA,2027-01-07T16:32:17+00:00,Web infrastructure team,certbot,endpoint,docs/RUNBOOK.md#certbot,DCD6F0985415FE740FCDB4F2C4C6BD99
+CERT-002,S3 storage,lab,server,https://s3.cert.test/,,CN = Certificate Monitoring Lab Root CA,2027-01-07T16:32:17+00:00,Storage team,manual,endpoint,docs/RUNBOOK.md#manual,42033B985F5EE3EE02E53F51ED773412
+CERT-003,Vault TLS,lab,server,https://vault.cert.test/,,CN = Certificate Monitoring Lab Root CA,2027-01-07T16:32:17+00:00,Security team,manual,endpoint,docs/RUNBOOK.md#manual,630DC608A63B326985590A695108F1B5
+CERT-004,Consul TLS,lab,server,https://consul.cert.test/,,CN = Certificate Monitoring Lab Root CA,2027-01-07T16:32:17+00:00,Infrastructure team,vault-pki,endpoint,docs/RUNBOOK.md#vault-pki,B86399987CC2048CA3661299F25FDE49
+CERT-005,Nomad TLS,lab,server,https://nomad.cert.test/,,CN = Certificate Monitoring Lab Root CA,2027-01-07T16:32:18+00:00,Infrastructure team,vault-pki,endpoint,docs/RUNBOOK.md#vault-pki,BCECB7B46776740C96226C3028DB4AB1
+CERT-006,Backup client certificate,lab,client,,/certs/backup-client.pem,CN = backup-client.cert.test,2027-01-07T16:32:18+00:00,Storage team,manual,file,docs/RUNBOOK.md#manual,757619EF95C9920879D6843D5334D3927366C812
+CERT-007,Internal CA certificate,lab,ca,,/certs/lab-ca.pem,CN = Certificate Monitoring Lab Root CA,2027-12-08T16:32:16+00:00,Security team,manual,file,docs/RUNBOOK.md#manual,7599D2AAD097F7C73A965830176DE6837776A741
+CERT-008,Nomad client certificate,lab,client,,/certs/nomad-client.pem,CN = nomad-client.cert.test,2027-01-07T16:32:18+00:00,Infrastructure team,vault-pki,file,docs/RUNBOOK.md#vault-pki,46C9CEB847CBB34B4A9AAE2A693E8095050328C2

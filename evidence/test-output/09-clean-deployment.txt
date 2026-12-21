@@ -1,0 +1,103 @@
+Enter LAB Mattermost incoming webhook URL:
+Generated endpoint public: 30 days
+Generated endpoint s3: 30 days
+Generated endpoint vault: 30 days
+Generated endpoint consul: 30 days
+Generated endpoint nomad: 30 days
+Generated self-signed file backup-client: 30 days (private key discarded)
+Generated self-signed file nomad-client: 30 days (private key discarded)
+Updated runtime/inventory-status.csv (local certificate metadata only).
+ Image prom/alertmanager:v0.33.0 Pulling
+ Image prom/alertmanager:v0.33.0 Pulled
+ Image grafana/grafana:12.4.3 Pulling
+ Image grafana/grafana:12.4.3 Pulled
+ Image nginx:1.28-alpine Pulling
+ Image nginx:1.28-alpine Pulled
+ Image quay.io/prometheus/blackbox-exporter:v0.30.0 Pulling
+ Image quay.io/prometheus/blackbox-exporter:v0.30.0 Pulled
+ Image quay.io/enix/x509-certificate-exporter:4.2.4 Pulling
+ Image quay.io/enix/x509-certificate-exporter:4.2.4 Pulled
+ Image prom/prometheus:v3.13.5 Pulling
+ Image prom/prometheus:v3.13.5 Pulled
+ Volume certificate-expiry-clean_prometheus-data Creating
+ Volume certificate-expiry-clean_prometheus-data Created
+ Network certificate-expiry-clean_default Creating
+ Network certificate-expiry-clean_default Created
+ Container certificate-expiry-clean-prometheus-run-c99c6aacc10b Creating
+ Container certificate-expiry-clean-prometheus-run-c99c6aacc10b Created
+Checking /etc/prometheus/prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/rules/certificate-expiry.yml
+  SUCCESS: 4 rules found
+
+ Container certificate-expiry-clean-prometheus-run-b227e6ac37a1 Creating
+ Container certificate-expiry-clean-prometheus-run-b227e6ac37a1 Created
+Checking /etc/prometheus/rules/certificate-expiry.yml
+  SUCCESS: 4 rules found
+
+ Container certificate-expiry-clean-prometheus-run-62cb80d0d4f0 Creating
+ Container certificate-expiry-clean-prometheus-run-62cb80d0d4f0 Created
+  SUCCESS
+
+ Volume certificate-expiry-clean_alertmanager-data Creating
+ Volume certificate-expiry-clean_alertmanager-data Created
+ Container certificate-expiry-clean-alertmanager-run-7c70c699c2b9 Creating
+ Container certificate-expiry-clean-alertmanager-run-7c70c699c2b9 Created
+Checking '/etc/alertmanager/alertmanager.yml'  SUCCESS
+Found:
+ - global config
+ - route
+ - 0 inhibit rules
+ - 1 receivers
+ - 0 templates
+
+Configuration checks and rule tests passed.
+ Container certificate-expiry-clean-x509-1 Creating
+ Container certificate-expiry-clean-x509-1 Created
+ Container certificate-expiry-clean-blackbox-1 Creating
+ Container certificate-expiry-clean-blackbox-1 Created
+ Volume certificate-expiry-clean_grafana-data Creating
+ Volume certificate-expiry-clean_grafana-data Created
+ Container certificate-expiry-clean-alertmanager-1 Creating
+ Container certificate-expiry-clean-alertmanager-1 Created
+ Container certificate-expiry-clean-prometheus-1 Creating
+ Container certificate-expiry-clean-prometheus-1 Created
+ Container certificate-expiry-clean-tls-lab-1 Creating
+ Container certificate-expiry-clean-tls-lab-1 Created
+ Container certificate-expiry-clean-grafana-1 Creating
+ Container certificate-expiry-clean-grafana-1 Created
+ Container certificate-expiry-clean-x509-1 Starting
+ Container certificate-expiry-clean-x509-1 Started
+ Container certificate-expiry-clean-grafana-1 Starting
+ Container certificate-expiry-clean-grafana-1 Started
+ Container certificate-expiry-clean-alertmanager-1 Starting
+ Container certificate-expiry-clean-alertmanager-1 Started
+ Container certificate-expiry-clean-blackbox-1 Starting
+ Container certificate-expiry-clean-blackbox-1 Started
+ Container certificate-expiry-clean-prometheus-1 Starting
+ Container certificate-expiry-clean-prometheus-1 Started
+ Container certificate-expiry-clean-tls-lab-1 Starting
+ Container certificate-expiry-clean-tls-lab-1 Started
+Waiting for lab convergence: [Errno 104] Connection reset by peer
+Waiting for lab convergence: Expected six healthy scrape targets
+Waiting for lab convergence: Expected six healthy scrape targets
+Waiting for lab convergence: Expected six healthy scrape targets
+Waiting for lab convergence: Recording rule coverage mismatch: {'CERT-003', 'CERT-001', 'CERT-002', 'CERT-004', 'CERT-005'}
+Waiting for lab convergence: Recording rule coverage mismatch: {'CERT-003', 'CERT-001', 'CERT-002', 'CERT-004', 'CERT-005'}
+Waiting for lab convergence: Recording rule coverage mismatch: {'CERT-003', 'CERT-001', 'CERT-002', 'CERT-004', 'CERT-005'}
+PASS: 6 scrape targets, 5 successful TLS probes, 8 inventory IDs, expiry timestamps, Prometheus rules, Alertmanager state and Grafana health.
+CERT-001 | Public domain | 29.9993 days | healthy
+CERT-002 | S3 storage | 29.9993 days | healthy
+CERT-003 | Vault TLS | 29.9993 days | healthy
+CERT-004 | Consul TLS | 29.9993 days | healthy
+CERT-005 | Nomad TLS | 29.9993 days | healthy
+CERT-006 | Backup client certificate | 29.9993 days | healthy
+CERT-007 | Internal CA certificate | 364.9993 days | healthy
+CERT-008 | Nomad client certificate | 29.9993 days | healthy
+Mattermost message delivery and Grafana panel rendering require manual evidence.
+
+Lab monitoring is reachable and inventory coverage checked.
+Grafana user: admin; initial password: runtime/secrets/grafana-password (do not share).
+Mattermost delivery, Grafana rendering, demo and mentor acceptance require separate verification. See README.md.

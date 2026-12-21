@@ -1,0 +1,9 @@
+certificate_id,service,environment,certificate_type,endpoint,certificate_path,issuer,expiration_utc,owner,renewal_method,monitoring,runbook_reference
+CERT-001,Public domain,lab,server,https://public.cert.test/,,Lab Root CA,generated at setup; see runtime/inventory-status.csv,Web infrastructure team,certbot,endpoint,docs/RUNBOOK.md#certbot
+CERT-002,S3 storage,lab,server,https://s3.cert.test/,,Lab Root CA,generated at setup; see runtime/inventory-status.csv,Storage team,manual,endpoint,docs/RUNBOOK.md#manual
+CERT-003,Vault TLS,lab,server,https://vault.cert.test/,,Lab Root CA,generated at setup; see runtime/inventory-status.csv,Security team,manual,endpoint,docs/RUNBOOK.md#manual
+CERT-004,Consul TLS,lab,server,https://consul.cert.test/,,Lab Root CA,generated at setup; see runtime/inventory-status.csv,Infrastructure team,vault-pki,endpoint,docs/RUNBOOK.md#vault-pki
+CERT-005,Nomad TLS,lab,server,https://nomad.cert.test/,,Lab Root CA,generated at setup; see runtime/inventory-status.csv,Infrastructure team,vault-pki,endpoint,docs/RUNBOOK.md#vault-pki
+CERT-006,Backup client certificate,lab,client,,/certs/backup-client.pem,Self-signed lab sample,generated at setup; see runtime/inventory-status.csv,Storage team,manual,file,docs/RUNBOOK.md#manual
+CERT-007,Internal CA certificate,lab,ca,,/certs/lab-ca.pem,Lab Root CA,generated at setup; see runtime/inventory-status.csv,Security team,manual,file,docs/RUNBOOK.md#manual
+CERT-008,Nomad client certificate,lab,client,,/certs/nomad-client.pem,Self-signed lab sample,generated at setup; see runtime/inventory-status.csv,Infrastructure team,vault-pki,file,docs/RUNBOOK.md#vault-pki
