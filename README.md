@@ -150,13 +150,3 @@ See the [final validation](evidence/test-output/review-final-validation.txt), [h
 ![Mattermost resolved certificate expiry notifications](evidence/screenshots/09-resolved.png)
 
 ![Grafana recovered certificate dashboard](evidence/screenshots/10-grafana-recovered.png)
-
-## References
-
-- Blackbox configuration: https://github.com/prometheus/blackbox_exporter/blob/v0.30.0/CONFIGURATION.md
-- Multi-target scraping: https://prometheus.io/docs/guides/multi-target-exporter/
-- X.509 standalone config: https://github.com/enix/x509-certificate-exporter/blob/v4.2.4/docs/migration-v3-to-v4.md
-- X.509 metrics: https://github.com/enix/x509-certificate-exporter/blob/v4.2.4/docs/metrics.md
-- Prometheus rule tests: https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/
-- Alertmanager v0.33 configuration: https://prometheus.io/docs/alerting/0.33/configuration/
-- Grafana provisioning: https://grafana.com/docs/grafana/latest/administration/provisioning/
